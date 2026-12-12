@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue - Minanou Academy</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#f8f7ff;color:#1a1a2e}
+  header{background:#fff;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+  .logo{font-size:22px;font-weight:900;color:#6a4cff;text-decoration:none}
+  .logo span{color:#ff9500}
+  header nav{display:flex;gap:20px}
+  header nav a{color:#555;text-decoration:none;font-weight:600}
+  .hero{background:linear-gradient(135deg,#6a4cff,#a855f7,#ff6b9d);color:#fff;padding:35px;text-align:center}
+  .container{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #f0f0f0}
+  .card h3{font-size:18px;margin:8px 0}
+  .card p{color:#666;font-size:14px;line-height:1.6}
+  .badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800;background:#eef0ff;color:#6a4cff}
+  .btn{display:block;text-align:center;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px;font-size:14px}
+  .btn-cours{background:#6a4cff;color:#fff}
+  .btn-pdf{background:#ff9500;color:#fff}
+  .btn-quiz{background:#22c55e;color:#fff}
+  footer{text-align:center;padding:25px;color:#999}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}header nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="logo">📚 Minanou<span> Academy</span></a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="dashboard.html">Mon Dashboard</a></nav></header>
+<div class="hero"><h1>📚 Catalogue des Cours</h1><p>Choisis ton cours - Vidéos + PDF + Quiz 50 questions</p></div>
+<div class="container"><div class="grid">
+
+  <!-- PYTHON -->
+  <div class="card">
+    <span class="badge">Débutant • 15h</span>
+    <h3>🐍 Python</h3>
+    <p>Apprends Python avec le livre de Swinnen. Variables, boucles, fonctions, classes.</p>
+    <a href="cours.html?type=python&id=1" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=python&id=1" class="btn btn-pdf">📄 PDF Python</a>
+    <a href="quiz.html?type=python&id=1" class="btn btn-quiz">📝 Quiz Python - 50 Q</a>
+  </div>
+
+  <!-- HTML / CSS -->
+  <div class="card">
+    <span class="badge">Débutant • 8h</span>
+    <h3>🌐 HTML / CSS</h3>
+    <p>Crée ton premier site web. Balises, liens, images, CSS, Flexbox.</p>
+    <a href="cours.html?type=html&id=2" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=html&id=2" class="btn btn-pdf">📄 PDF HTML / CSS</a>
+    <a href="quiz.html?type=html&id=2" class="btn btn-quiz">📝 Quiz HTML - 50 Q</a>
+  </div>
+
+  <!-- PHP -->
+  <div class="card">
+    <span class="badge">Intermédiaire • 12h</span>
+    <h3>🐘 PHP</h3>
+    <p>Sites dynamiques avec PHP + MySQL, sessions, formulaires.</p>
+    <a href="cours.html?type=php&id=3" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=php&id=3" class="btn btn-pdf">📄 PDF PHP</a>
+    <a href="quiz.html?type=php&id=3" class="btn btn-quiz">📝 Quiz PHP - 50 Q</a>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <div class="card">
+    <span class="badge">Intermédiaire • 10h</span>
+    <h3>⚡ JavaScript</h3>
+    <p>Rends ton site interactif. DOM, événements, fetch.</p>
+    <a href="cours.html?type=javascript&id=4" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=javascript&id=4" class="btn btn-pdf">📄 PDF JavaScript</a>
+    <a href="quiz.html?type=javascript&id=4" class="btn btn-quiz">📝 Quiz JS - 50 Q</a>
+  </div>
+
+  <!-- SQL -->
+  <div class="card">
+    <span class="badge">Débutant • 8h</span>
+    <h3>🗄️ SQL</h3>
+    <p>Bases de données. SELECT, JOIN, GROUP BY.</p>
+    <a href="cours.html?type=sql&id=5" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=sql&id=5" class="btn btn-pdf">📄 PDF SQL</a>
+    <a href="quiz.html?type=sql&id=5" class="btn btn-quiz">📝 Quiz SQL - 50 Q</a>
+  </div>
+
+  <!-- NODE.JS -->
+  <div class="card">
+    <span class="badge">Avancé • 12h</span>
+    <h3>🟢 Node.js</h3>
+    <p>Backend JavaScript. Node, Express, API.</p>
+    <a href="cours.html?type=nodejs&id=6" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=nodejs&id=6" class="btn btn-pdf">📄 PDF Node.js</a>
+    <a href="quiz.html?type=nodejs&id=6" class="btn btn-quiz">📝 Quiz Node.js - 50 Q</a>
+  </div>
+
+  <!-- ALGORITHME -->
+  <div class="card">
+    <span class="badge">Débutant • 8h</span>
+    <h3>🧠 Algorithme</h3>
+    <p>Pense comme un programmeur. Boucles, tris, complexité.</p>
+    <a href="cours.html?type=algorithme&id=7" class="btn btn-cours">📚 Voir le Cours</a>
+    <a href="pdf.html?type=algorithme&id=7" class="btn btn-pdf">📄 PDF Algorithme</a>
+    <a href="quiz.html?type=algorithme&id=7" class="btn btn-quiz">📝 Quiz Algo - 50 Q</a>
+  </div>
+
+</div></div>
+<footer>© 2026 Minanou Academy - Fait avec ❤️ à Dakar 🇸🇳</footer>
+</body>
+</html>

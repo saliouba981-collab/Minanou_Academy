@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minanou Academy - Cours</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding:20px}
+h1{text-align:center;color:#38bdf8;margin-bottom:20px}
+h2{color:#38bdf8;margin:20px 0 10px}
+a{color:#fff;text-decoration:none}
+.cours{background:#1e293b;border-radius:12px;padding:18px;margin-bottom:18px}
+.mod{display:block;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px;margin-bottom:10px}
+.mod:hover{border-color:#38bdf8}
+.mod img{width:100%;border-radius:8px;margin-bottom:8px;display:block}
+.btn{display:inline-block;background:#38bdf8;color:#000;padding:12px 20px;border-radius:20px;font-weight:bold;margin:10px 0}
+.thumb{width:100%;border-radius:12px;display:block}
+.note{margin-top:10px;color:#94a3b8;font-size:14px}
+</style>
+</head>
+<body>
+<h1>📚 Minanou Academy - Cours Vidéos</h1>
+<div id="contenu"></div>
+<script>
+const COURS = {
+
+php:{titre:"PHP - Sites dynamiques",modules:[
+{titre:"PHP 1 - Introduction PHP",video:"https://www.youtube.com/embed/cWoq5znh0vw"},
+{titre:"PHP 2 - Variables",video:"https://www.youtube.com/embed/OVTnj3hcHuc"},
+{titre:"PHP 3 - Conditions",video:"https://www.youtube.com/embed/kj2NJpO9Z7I"},
+{titre:"PHP 4 - Boucles",video:"https://www.youtube.com/embed/rvRAkeeofEI"},
+{titre:"PHP 5 - Fonctions",video:"https://www.youtube.com/embed/UnqJwiIPbag"},
+{titre:"PHP 6 - Tableaux",video:"https://www.youtube.com/embed/l30p6dYg0yQ"},
+{titre:"PHP 7 - Formulaires",video:"https://www.youtube.com/embed/zFqdht5bFJY"},
+{titre:"PHP 8 - MySQL",video:"https://www.youtube.com/embed/4C4lwPM1ESk"}
+]},
+
+html5:{titre:"HTML 5",modules:[
+{titre:"1 - Introduction HTML",video:"https://www.youtube.com/embed/qz0aGYrrlhU"},
+{titre:"2 - Balises + Structure HTML",video:"https://www.youtube.com/embed/pQN-pnXPaVg"},
+{titre:"3 - Formulaires + Tableaux HTML",video:"https://www.youtube.com/embed/UB1O30fR-EE"},
+{titre:"4 - HTML 5 - Semantique",video:"https://www.youtube.com/embed/G3e-cpL7ofc"},
+{titre:"5 - Projet Page HTML",video:"https://www.youtube.com/embed/kUMe1FH4CHg"}
+]},
+
+css3:{titre:"CSS 3",modules:[
+{titre:"1 - Introduction CSS",video:"https://www.youtube.com/embed/yfoY53QXEnI"},
+{titre:"2 - Selecteurs + Box Model CSS",video:"https://www.youtube.com/embed/1Rs2ND1ryYc"},
+{titre:"3 - Flexbox + Grid CSS",video:"https://www.youtube.com/embed/0afZj1G0B8k"},
+{titre:"4 - Responsive CSS",video:"https://www.youtube.com/embed/D-h8L5hgW2Y"}
+]},
+
+algorithme:{titre:"Algorithme",modules:[
+{titre:"Algorithme 1",video:"https://www.youtube.com/embed/kk6YbA5I-Iw"},
+{titre:"Algorithme 2",video:"https://www.youtube.com/embed/ahyfYdRvc3M"},
+{titre:"Algorithme 3",video:"https://www.youtube.com/embed/ae-2hgbiY6s"},
+{titre:"Algorithme 4",video:"https://www.youtube.com/embed/Y-hj8VWs5X8"}
+]},
+
+python:{titre:"Python",modules:[
+{titre:"1 - Introduction Python",video:"https://www.youtube.com/embed/5EnpNI2iCZA"},
+{titre:"2 - Variables Python",video:"https://www.youtube.com/embed/_uQrJ0TkZlc"},
+{titre:"3 - Conditions Python",video:"https://www.youtube.com/embed/rfscVS0vtbw"},
+{titre:"4 - Boucles Python",video:"https://www.youtube.com/embed/H1elmMBxnZg"}
+]},
+
+javascript:{titre:"JavaScript",modules:[
+{titre:"1 - Introduction JavaScript",video:"https://www.youtube.com/embed/W6NZfCO5SIk"},
+{titre:"2 - Conditions + Boucles JavaScript",video:"https://www.youtube.com/embed/hdI2bqO2yGc"},
+{titre:"3 - Fonctions + Tableaux JavaScript",video:"https://www.youtube.com/embed/PkZNo7MFNFg"},
+{titre:"4 - Objets + DOM JavaScript",video:"https://www.youtube.com/embed/2Vv-BfVoqgM"},
+{titre:"5 - Projet To-Do App JavaScript",video:"https://www.youtube.com/embed/W6NZfCO5SIk"}
+]},
+
+langageC:{titre:"Langage C",modules:[
+{titre:"1 - Introduction Langage C",video:"https://www.youtube.com/embed/DlKQ8RawKKs"},
+{titre:"2 - Chapitre 3 Langage C",video:"https://www.youtube.com/embed/ssJY5MDLjlo"},
+{titre:"3 - Les Tableaux en C",video:"https://www.youtube.com/embed/8l0f8vD2vHE"}
+]},
+
+sql:{titre:"SQL",modules:[
+{titre:"1 - Introduction SQL",video:"https://www.youtube.com/embed/7S_tz1z_5bA"},
+{titre:"2 - Algebre Relationnelle",video:"https://www.youtube.com/embed/HXV3zeQKqGY"},
+{titre:"3 - SELECT, INSERT, UPDATE, DELETE",video:"https://www.youtube.com/embed/7S_tz1z_5bA"}
+]},
+
+frameworksClient:{titre:"Frameworks JS Cote Client",modules:[
+{titre:"1 - React vs Vue vs Angular",video:"https://www.youtube.com/embed/bMknfKXIFA8"},
+{titre:"2 - React - Composants",video:"https://www.youtube.com/embed/w7ejDZ8SWv8"},
+{titre:"3 - Vue.js - Composants",video:"https://www.youtube.com/embed/FXpIoQ_rkOs"}
+]},
+
+frameworksServeur:{titre:"Frameworks JS Cote Serveur - Node.js",modules:[
+{titre:"1 - Node.js Introduction",video:"https://www.youtube.com/embed/Oe421EPjeBE"},
+{titre:"2 - Express - Premier serveur Node.js",video:"https://www.youtube.com/embed/fBNz5xF-Kx4"},
+{titre:"3 - Routes + CRUD API REST Node.js",video:"https://www.youtube.com/embed/TlB_eWDSMt4"},
+{titre:"4 - Connexion MongoDB Node.js",video:"https://www.youtube.com/embed/8u1o-2Tc2vY"}
+]}
+
+};
+
+const p=new URLSearchParams(location.search);
+const type=p.get("type");
+const id=parseInt(p.get("id"));
+const el=document.getElementById("contenu");
+function thumb(video){ return "https://img.youtube.com/vi/"+video.split('/embed/')[1]+"/hqdefault.jpg"; }
+if(type && COURS[type]){
+  const c=COURS[type];
+  const m=c.modules[id]||c.modules[0];
+  const ytLink=m.video.replace('/embed/','/watch?v=');
+  let h=`<a class="btn" href="cours.html">← Retour</a><h2>${c.titre} - ${m.titre}</h2>`;
+  h+=`<a href="${ytLink}" target="_blank"><img class="thumb" src="${thumb(m.video)}"></a>`;
+  h+=`<br><a class="btn" href="${ytLink}" target="_blank">▶ Regarder sur YouTube</a>`;
+  h+=`<p class="note">Clique sur l'image ou sur le bouton, ça ouvre YouTube.</p>`;
+  h+=`<h2>Modules (${c.modules.length})</h2>`;
+  c.modules.forEach((x,i)=>{ h+=`<a class="mod" href="cours.html?type=${type}&id=${i}"><img src="${thumb(x.video)}">${x.titre}</a>`; });
+  el.innerHTML=h;
+}else{
+  let h="";
+  for(let k in COURS){
+    const c=COURS[k];
+    h+=`<div class="cours"><h2>${c.titre} (${c.modules.length})</h2>`;
+    c.modules.forEach((x,i)=>{ h+=`<a class="mod" href="cours.html?type=${k}&id=${i}"><img src="${thumb(x.video)}">${x.titre}</a>`; });
+    h+=`</div>`;
+  }
+  el.innerHTML=h;
+}
+</script>
+</body>
+</html>
