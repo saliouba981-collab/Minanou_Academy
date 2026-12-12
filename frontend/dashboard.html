@@ -125,7 +125,7 @@ if(!localStorage.getItem('user')){window.location.href='auth.html';}
   function logout(){localStorage.removeItem('user');localStorage.removeItem('token');window.location.href='auth.html';}
   async function load(){
     try{
-      const res = await fetch('http://https://minanou-academy-backend.onrender.com/api/courses');
+      const res = await fetch('https://minanou-academy-backend.onrender.com/api/courses');
       const courses = await res.json();
       const prog = JSON.parse(localStorage.getItem('progression')||'{}');
       let termines = 0;
