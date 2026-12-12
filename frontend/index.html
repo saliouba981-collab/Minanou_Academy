@@ -7,7 +7,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
 body{background:#f1f5f9;color:#0f172a;padding-bottom:90px}
-/* HEADER PC */
 header{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-size:20px;font-weight:900;line-height:1}.logo b{color:#38bdf8}.logo span{font-size:11px;display:block;color:#94a3b8;font-weight:400}
 .nav-pc{display:none;gap:6px}
@@ -15,7 +14,6 @@ header{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:13
 .nav-pc button.active{background:#0ea5e9;color:#fff}
 .user-btn{background:#fff;color:#0f172a!important;font-weight:800}
 @media(min-width:901px){.nav-pc{display:flex}}
-/* PAGES */
 .page{display:none}.page.active{display:block}
 .wrap{padding:0 16px;max-width:1200px;margin:0 auto}
 .hero{margin:16px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#a855f7);color:#fff;padding:22px;border-radius:20px}
@@ -32,7 +30,6 @@ header{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:13
 .cats button{background:#fff;border:1px solid #e2e8f0;padding:9px 15px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:600}
 .cats button.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
 h2{margin:18px 0 12px;font-size:20px}
-/* GRID : PC=3, TABLETTE=2, TEL=1 */
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
 @media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
@@ -52,13 +49,10 @@ h2{margin:18px 0 12px;font-size:20px}
 .btn{display:block;text-align:center;background:#0ea5e9;color:#fff;padding:13px;border-radius:25px;font-weight:800;border:none;width:100%;cursor:pointer;margin-top:12px;text-decoration:none;font-size:15px}
 .btn2{display:block;text-align:center;background:#f1f5f9;color:#0f172a;padding:11px;border-radius:25px;border:none;width:100%;cursor:pointer;margin-top:8px;text-decoration:none;font-size:14px;font-weight:600}
 .btn3{display:block;text-align:center;background:#0f172a;color:#fff;padding:11px;border-radius:25px;border:none;width:100%;cursor:pointer;margin-top:8px;font-size:14px;font-weight:700}
-/* DASHBOARD */
 .dash-card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .dash-card h3{margin-bottom:8px}.dash-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
-/* LOGIN */
 .login-box{background:#fff;border-radius:18px;padding:22px;margin:20px auto;max-width:420px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .login-box input{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;margin:8px 0;font-size:15px}
-/* DETAIL */
 #detail{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:94%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;padding:18px;border-radius:18px;z-index:999;box-shadow:0 0 0 9999px rgba(0,0,0,.65)}
 #detail h3{color:#0284c7;margin-bottom:6px}
 .mod{background:#f8fafc;padding:12px;border-radius:14px;margin-bottom:10px;display:block;color:#0f172a;text-decoration:none;border:1px solid #e2e8f0}
@@ -70,7 +64,6 @@ h2{margin:18px 0 12px;font-size:20px}
 .pbar{background:#e2e8f0;height:10px;border-radius:10px;overflow:hidden;margin-bottom:10px}.pbar div{background:#0ea5e9;height:100%}
 .done{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:25px;z-index:1000;font-size:14px;display:none;white-space:nowrap}
-/* BOTTOM NAV - TEL + TABLETTE SEULEMENT */
 .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
 .bottom-nav button{flex:1;border:none;background:none;padding:10px 2px 8px;cursor:pointer;font-size:11px;font-weight:700;color:#64748b}
 .bottom-nav button span{font-size:22px;display:block}
@@ -80,7 +73,6 @@ h2{margin:18px 0 12px;font-size:20px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">🎓 Minanou <b>Academy</b><span id="hello">Apprends à ton rythme</span></div>
 <nav class="nav-pc">
@@ -90,8 +82,6 @@ h2{margin:18px 0 12px;font-size:20px}
 <button class="nav-btn user-btn" data-page="login" onclick="showPage('login')" id="loginBtnTop">👤 Se connecter</button>
 </nav>
 </header>
-
-<!-- ============ PAGE ACCUEIL ============ -->
 <div class="page active" id="page-accueil">
 <div class="wrap">
 <div class="hero">
@@ -106,8 +96,6 @@ h2{margin:18px 0 12px;font-size:20px}
 <div id="favoris-accueil" class="grid"></div>
 </div>
 </div>
-
-<!-- ============ PAGE CATALOGUE ============ -->
 <div class="page" id="page-catalogue">
 <div class="wrap">
 <input class="search" id="search" placeholder="🔍 Rechercher un cours, un module..." oninput="afficherCatalogue()">
@@ -116,8 +104,6 @@ h2{margin:18px 0 12px;font-size:20px}
 <div id="catalogue" class="grid"></div>
 </div>
 </div>
-
-<!-- ============ PAGE DASHBOARD ============ -->
 <div class="page" id="page-dashboard">
 <div class="wrap">
 <h2>📊 Mon Dashboard</h2>
@@ -128,16 +114,15 @@ h2{margin:18px 0 12px;font-size:20px}
 <div class="dash-card"><button class="btn2" onclick="if(confirm('Effacer toute ma progression ?')){localStorage.clear();location.reload()}">🗑 Effacer ma progression</button></div>
 </div>
 </div>
-
-<!-- ============ PAGE SE CONNECTER ============ -->
 <div class="page" id="page-login">
 <div class="wrap">
 <div class="login-box" id="loginBox">
-<h2 style="margin:0">👤 Se connecter</h2><p style="color:#64748b;font-size:14px;margin:6px 0 12px">Entre ton nom pour sauvegarder ta progression.</p>
+<h2 style="margin:0">👤 Se connecter</h2><p style="color:#64748b;font-size:14px;margin:6px 0 12px">Crée ton compte ou connecte-toi. Sauvegardé dans la vraie base de données.</p>
 <input id="nomInput" placeholder="Ton nom, ex : Saliou">
-<input id="emailInput" placeholder="Ton email (optionnel)">
-<button class="btn" onclick="seConnecter()">✅ Se connecter</button>
-<p style="font-size:12px;color:#94a3b8;margin-top:10px">Sauvegardé sur ton téléphone / navigateur. Pas besoin de mot de passe.</p>
+<input id="emailInput" placeholder="Ton email">
+<input id="passInput" type="password" placeholder="Mot de passe">
+<button class="btn" onclick="seConnecter()">✅ Se connecter / Créer compte</button>
+<p style="font-size:12px;color:#94a3b8;margin-top:10px">Si l'email existe déjà, on te connecte avec ton mot de passe. Sinon, on crée ton compte.</p>
 </div>
 <div class="login-box" id="logoutBox" style="display:none">
 <h2 style="margin:0">👋 <span id="nomConnecte"></span></h2><p style="color:#64748b;font-size:14px;margin:8px 0">Tu es connecté. Ta progression est sauvegardée.</p>
@@ -146,19 +131,16 @@ h2{margin:18px 0 12px;font-size:20px}
 </div>
 </div>
 </div>
-
 <div id="detail"><h3 id="titre"></h3><div id="contenu"></div><button class="btn2" onclick="fermer()">✖ Fermer</button></div>
 <div class="toast" id="toast"></div>
-
-<!-- BOTTOM NAV : TEL + TABLETTE SEULEMENT, 3 BOUTONS -->
 <nav class="bottom-nav">
 <button class="bn active" data-page="accueil" onclick="showPage('accueil')"><span>🏠</span>Accueil</button>
 <button class="bn" data-page="catalogue" onclick="showPage('catalogue')"><span>📚</span>Catalogue</button>
 <button class="bn" data-page="dashboard" onclick="showPage('dashboard')"><span>📊</span>Dashboard</button>
 <button class="bn" data-page="login" onclick="showPage('login')"><span>👤</span>Connexion</button>
 </nav>
-
 <script>
+const API = "https://minanou-academy-backend.onrender.com";
 const COURS = {
 python:{nom:"Python - Complet",cat:"Python",niveau:"Débutant",desc:"Apprends Python de zéro avec le livre de Swinnen.",img:"rfscVS0vtbw",
 modules:[
@@ -337,12 +319,9 @@ quizBase:[
 {q:"DML, c'est ?",opts:["Manipulation des données","Design","Serveur","PDF"],rep:0},
 {q:"Une table, c'est ?",opts:["Des lignes et des colonnes","Un fichier PDF","Une image","Un bouton"],rep:0}]}
 };
-
 let filtreCat="Tous", quizState=null, timerId=null;
 function toast(m){let t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200);}
 function fermer(){ if(timerId){clearInterval(timerId); timerId=null;} document.getElementById("detail").style.display="none"; }
-
-/* NAVIGATION PAGES */
 function showPage(page){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById("page-"+page).classList.add("active");
@@ -353,15 +332,28 @@ if(page==="accueil") afficherAccueil();
 if(page==="login") majLogin();
 window.scrollTo({top:0,behavior:"smooth"});
 }
-
-/* LOGIN */
 function getUser(){ return localStorage.getItem("user_nom")||""; }
-function seConnecter(){
+async function seConnecter(){
 let nom=document.getElementById("nomInput").value.trim();
-if(!nom){toast("⚠️ Entre ton nom d'abord");return;}
-localStorage.setItem("user_nom",nom);
-localStorage.setItem("user_email",document.getElementById("emailInput").value.trim());
-toast("✅ Bienvenue "+nom+" !"); majLogin(); afficherCatalogue(); afficherAccueil(); showPage("dashboard");
+let email=document.getElementById("emailInput").value.trim();
+let pass=document.getElementById("passInput").value.trim();
+if(!nom || !email || !pass){toast("⚠️ Nom + Email + Mot de passe");return;}
+toast("⏳ Connexion à la base...");
+try{
+let r = await fetch(API + "/api/register", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({nom: nom, name: nom, email: email, password: pass})});
+let d = await r.json().catch(()=>({}));
+if(r.ok){
+localStorage.setItem("user_nom",nom); localStorage.setItem("user_email",email);
+toast("✅ Compte créé en base ! Bienvenue "+nom); majLogin(); afficherCatalogue(); afficherAccueil(); showPage("dashboard"); return;
+}
+let r2 = await fetch(API + "/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({email: email, password: pass})});
+let d2 = await r2.json().catch(()=>({}));
+if(r2.ok){
+localStorage.setItem("user_nom", d2.user?.nom || d2.user?.name || nom); localStorage.setItem("user_email",email);
+toast("✅ Bienvenue "+localStorage.getItem("user_nom")); majLogin(); afficherCatalogue(); afficherAccueil(); showPage("dashboard"); return;
+}
+toast("❌ "+(d2.message || d.message || "Email déjà utilisé ou mot de passe faux"));
+}catch(e){ toast("❌ Backend indisponible, réessaie dans 30s"); }
 }
 function seDeconnecter(){ localStorage.removeItem("user_nom"); localStorage.removeItem("user_email"); toast("🚪 Déconnecté"); majLogin(); afficherCatalogue(); }
 function majLogin(){
@@ -372,8 +364,6 @@ document.getElementById("loginBox").style.display = nom? "none":"block";
 document.getElementById("logoutBox").style.display = nom? "block":"none";
 if(nom) document.getElementById("nomConnecte").innerText=nom;
 }
-
-/* FAV + PROGRESSION */
 function getFav(){ try{return JSON.parse(localStorage.getItem("favoris")||"[]")}catch(e){return []} }
 function toggleFav(key,ev){ ev.stopPropagation(); let f=getFav(); if(f.includes(key)) f=f.filter(x=>x!==key); else f.push(key); localStorage.setItem("favoris",JSON.stringify(f)); afficherCatalogue(); afficherAccueil(); toast(f.includes(key)?"❤️ Ajouté aux favoris":"💔 Retiré des favoris"); }
 function isDone(course,idx){ return localStorage.getItem("done_"+course+"_"+idx)==="1"; }
