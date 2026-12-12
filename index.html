@@ -3,101 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minanou Academy</title>
+<title>Minanou Academy - Apprends le Code</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f5}
-
-/* HEADER */
+body{padding-top:60px;background:#f8fafc;color:#0f172a}
+/* BARRE EN HAUT */
 .topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
   display:flex;justify-content:space-between;align-items:center;
-  padding:14px 16px;background:#1a1a2e;color:white;
-  position:sticky;top:0;z-index:100;
+  padding:12px 20px;background:#0f172a;color:white;
 }
-.logo{font-weight:bold;font-size:18px}
-.menu-btn{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
-.desktop-nav{display:flex;gap:20px}
-.desktop-nav a{color:white;text-decoration:none;font-size:15px}
-.mobile-menu{display:none;flex-direction:column;background:#1a1a2e;padding:10px}
-.mobile-menu.open{display:flex}
-.mobile-menu a{color:white;padding:13px;text-decoration:none;border-bottom:1px solid #333}
-
+.logo{font-weight:bold;font-size:20px}
+.logo span{color:#facc15}
+.topbar nav{display:flex;gap:22px;align-items:center}
+.topbar nav a{color:white;text-decoration:none;font-weight:500}
+.topbar nav a.btn{background:#facc15;color:#0f172a;padding:8px 16px;border-radius:8px;font-weight:bold}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
 /* HERO */
-.hero{padding:40px 20px;text-align:center;background:white}
-.hero h1{font-size:28px;margin-bottom:10px}
-.hero p{color:#555;margin-bottom:20px}
-.btn{display:inline-block;padding:12px 22px;background:#6c5ce7;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
-.btn2{display:inline-block;padding:12px 22px;background:white;color:#6c5ce7;border:2px solid #6c5ce7;text-decoration:none;border-radius:10px;font-weight:bold;margin-left:10px}
-
-/* SECTIONS */
-.section{padding:20px}
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.card h3{margin-bottom:6px}
-.card p{color:#666;font-size:14px}
-
-/* BAS */
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;background:white;
-  display:flex;justify-content:space-around;padding:12px 0;
-  border-top:1px solid #ddd;
+.hero{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#0f172a,#1e40af);color:white}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero h1 span{color:#facc15}
+.hero p{opacity:.9;margin-bottom:20px}
+.hero a{display:inline-block;background:#facc15;color:#0f172a;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:bold}
+/* COURS */
+.section{max-width:1100px;margin:auto;padding:40px 20px}
+.section h2{text-align:center;margin-bottom:8px}
+.section p.sub{text-align:center;color:#64748b;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card h3{margin-bottom:8px}
+.card p{color:#64748b;font-size:14px;margin-bottom:14px}
+.card a{color:#2563eb;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:20px;color:#64748b}
+/* TELEPHONE + TABLETTE */
+@media (max-width: 900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
 }
-.bottom-nav a{text-decoration:none;color:#333;font-size:13px;text-align:center}
-.bottom-nav a.active{color:#6c5ce7;font-weight:bold}
-
-/* TELEPHONE ET TABLETTE */
-@media (max-width:1024px){
-  .menu-btn{display:block}
-  .desktop-nav{display:none}
-  .hero h1{font-size:24px}
+@media (max-width: 768px){
+  .hamburger{display:block}
+  .topbar nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:flex-start;
+    background:#0f172a;padding:16px 20px;gap:14px;
+  }
+  .topbar nav.open{display:flex}
+  .hero h1{font-size:28px}
+  .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="logo">🎓 Minanou Academy</div>
-  <nav class="desktop-nav">
-    <a href="index.html">🏠 Accueil</a>
-    <a href="catalogue.html">📚 Catalogue</a>
-    <a href="dashboard.html">📊 Dashboard</a>
-    <a href="auth.html">👤 Compte</a>
+  <div class="logo">Minanou <span>Academy</span></div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+  <nav id="menu">
+    <a href="index.html">Accueil</a>
+    <a href="#courses">Cours</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="auth.html" class="btn">Connexion</a>
   </nav>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
 </header>
 
-<div id="mobileMenu" class="mobile-menu">
-  <a href="index.html">🏠 Accueil</a>
-  <a href="catalogue.html">📚 Catalogue</a>
-  <a href="dashboard.html">📊 Dashboard</a>
-  <a href="auth.html">👤 Compte</a>
-</div>
+<section class="hero">
+  <h1>Apprends le Code, <span>Deviens Développeur</span></h1>
+  <p>Des cours complets et interactifs pour maîtriser la programmation, de débutant à expert.</p>
+  <a href="auth.html">Commencer Maintenant →</a>
+</section>
 
-<div class="hero">
-  <h1>Apprends à ton rythme</h1>
-  <p>Cours gratuits et payants, en français et en wolof.</p>
-  <a class="btn" href="catalogue.html">Voir les cours</a>
-  <a class="btn2" href="dashboard.html">Mon Dashboard</a>
-</div>
+<section class="section" id="courses">
+  <h2>Nos Cours Populaires</h2>
+  <p class="sub">Choisis ton langage et commence à coder dès aujourd'hui.</p>
+  <div class="grid">
+    <div class="card"><h3>HTML & CSS</h3><p>Crée des sites web modernes et responsives.</p><a href="auth.html">Voir le cours →</a></div>
+    <div class="card"><h3>JavaScript</h3><p>Donne vie à tes pages web avec du code interactif.</p><a href="auth.html">Voir le cours →</a></div>
+    <div class="card"><h3>Python</h3><p>Le langage le plus simple pour débuter et pour l'IA.</p><a href="auth.html">Voir le cours →</a></div>
+    <div class="card"><h3>SQL</h3><p>Maîtrise les bases de données, requêtes et jointures.</p><a href="auth.html">Voir le cours →</a></div>
+    <div class="card"><h3>Langage C</h3><p>Comprends comment fonctionne vraiment un ordinateur.</p><a href="auth.html">Voir le cours →</a></div>
+    <div class="card"><h3>Java</h3><p>Crée des applications solides et professionnelles.</p><a href="auth.html">Voir le cours →</a></div>
+  </div>
+</section>
 
-<div class="section">
-  <div class="card"><h3>📚 Cours populaires</h3><p>Découvre les cours les plus suivis.</p></div>
-  <div class="card"><h3>⭐ Formations certifiantes</h3><p>Apprends et obtiens ton certificat.</p></div>
-  <div class="card"><h3>💬 Communauté</h3><p>Apprends avec d'autres élèves.</p></div>
-</div>
-
-<br><br><br>
-
-<nav class="bottom-nav">
-  <a href="index.html" class="active">🏠<br>Accueil</a>
-  <a href="catalogue.html">📚<br>Catalogue</a>
-  <a href="dashboard.html">📊<br>Dashboard</a>
-  <a href="auth.html">👤<br>Compte</a>
-</nav>
+<footer>© 2026 Minanou Academy - Tous droits réservés</footer>
 
 <script>
 function toggleMenu(){
-  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('menu').classList.toggle('open');
 }
+// Fermer le menu quand on clique sur un lien
+document.querySelectorAll('#menu a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    document.getElementById('menu').classList.remove('open');
+  });
+});
 </script>
 </body>
 </html>
