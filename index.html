@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minanou Academy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f1f5f9;color:#0f172a;padding-bottom:90px}
+/* HEADER PC */
+header{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:900;line-height:1}.logo b{color:#38bdf8}.logo span{font-size:11px;display:block;color:#94a3b8;font-weight:400}
+.nav-pc{display:none;gap:6px}
+.nav-pc button{background:transparent;border:none;color:#cbd5e1;padding:9px 13px;border-radius:20px;cursor:pointer;font-weight:700;font-size:14px}
+.nav-pc button.active{background:#0ea5e9;color:#fff}
+.user-btn{background:#fff;color:#0f172a!important;font-weight:800}
+@media(min-width:901px){.nav-pc{display:flex}}
+/* PAGES */
+.page{display:none}.page.active{display:block}
+.wrap{padding:0 16px;max-width:1200px;margin:0 auto}
+.hero{margin:16px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#a855f7);color:#fff;padding:22px;border-radius:20px}
+.hero h1{font-size:26px;line-height:1.2}.hero h1 span{color:#fde68a}
+.hero p{opacity:.9;margin:10px 0 16px;font-size:14px;line-height:1.5}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-btns button{border:none;padding:11px 16px;border-radius:25px;font-weight:800;cursor:pointer}
+.h1{background:#fff;color:#0f172a}.h2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.18);border-radius:12px;padding:10px;text-align:center}
+.stat b{font-size:18px;display:block}.stat small{font-size:11px;opacity:.9}
+.search{width:100%;padding:14px 16px;border-radius:25px;border:1px solid #e2e8f0;background:#fff;font-size:15px;margin:16px 0 12px;outline:none}
+.cats{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.cats button{background:#fff;border:1px solid #e2e8f0;padding:9px 15px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:600}
+.cats button.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+h2{margin:18px 0 12px;font-size:20px}
+/* GRID : PC=3, TABLETTE=2, TEL=1 */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.card-img{position:relative}.card-img img{width:100%;height:175px;object-fit:cover;display:block}
+.fav{position:absolute;top:10px;right:10px;background:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.fav.on{background:#ef4444;color:#fff}
+.duree{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;padding:5px 10px;border-radius:20px;font-size:12px}
+.card-body{padding:16px}
+.badge{display:inline-block;background:#e0f2fe;color:#0369a1;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800}
+.card-body h3{font-size:18px;margin:8px 0 5px}
+.card-body p{color:#64748b;font-size:14px;line-height:1.45}
+.meta{font-size:12px;color:#f59e0b;font-weight:700;margin-top:8px}
+.progress{background:#e2e8f0;height:8px;border-radius:10px;overflow:hidden;margin-top:10px}
+.progress div{background:linear-gradient(90deg,#0ea5e9,#6366f1);height:100%}
+.prog-txt{font-size:12px;color:#64748b;margin-top:5px}
+.btn{display:block;text-align:center;background:#0ea5e9;color:#fff;padding:13px;border-radius:25px;font-weight:800;border:none;width:100%;cursor:pointer;margin-top:12px;text-decoration:none;font-size:15px}
+.btn2{display:block;text-align:center;background:#f1f5f9;color:#0f172a;padding:11px;border-radius:25px;border:none;width:100%;cursor:pointer;margin-top:8px;text-decoration:none;font-size:14px;font-weight:600}
+.btn3{display:block;text-align:center;background:#0f172a;color:#fff;padding:11px;border-radius:25px;border:none;width:100%;cursor:pointer;margin-top:8px;font-size:14px;font-weight:700}
+/* DASHBOARD */
+.dash-card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.dash-card h3{margin-bottom:8px}.dash-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+/* LOGIN */
+.login-box{background:#fff;border-radius:18px;padding:22px;margin:20px auto;max-width:420px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.login-box input{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;margin:8px 0;font-size:15px}
+/* DETAIL */
+#detail{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:94%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;padding:18px;border-radius:18px;z-index:999;box-shadow:0 0 0 9999px rgba(0,0,0,.65)}
+#detail h3{color:#0284c7;margin-bottom:6px}
+.mod{background:#f8fafc;padding:12px;border-radius:14px;margin-bottom:10px;display:block;color:#0f172a;text-decoration:none;border:1px solid #e2e8f0}
+.mod img{width:100%;border-radius:10px;margin-bottom:8px}
+.mod-title{color:#0284c7;font-weight:900;margin:14px 0 8px;font-size:16px}
+.opt{background:#fff;border:1px solid #e2e8f0;color:#0f172a;padding:12px;border-radius:12px;width:100%;margin-top:8px;text-align:left;cursor:pointer}
+.opt.selected{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+.timer{background:#dc2626;color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:900;font-size:17px;margin-bottom:10px}
+.pbar{background:#e2e8f0;height:10px;border-radius:10px;overflow:hidden;margin-bottom:10px}.pbar div{background:#0ea5e9;height:100%}
+.done{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:25px;z-index:1000;font-size:14px;display:none;white-space:nowrap}
+/* BOTTOM NAV - TEL + TABLETTE SEULEMENT */
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.bottom-nav button{flex:1;border:none;background:none;padding:10px 2px 8px;cursor:pointer;font-size:11px;font-weight:700;color:#64748b}
+.bottom-nav button span{font-size:22px;display:block}
+.bottom-nav button.active{color:#0284c7}
+.bottom-nav button.active span{transform:scale(1.15)}
+@media(min-width:901px){.bottom-nav{display:none}body{padding-bottom:20px}.toast{bottom:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎓 Minanou <b>Academy</b><span id="hello">Apprends à ton rythme</span></div>
+<nav class="nav-pc">
+<button class="nav-btn active" data-page="accueil" onclick="showPage('accueil')">🏠 Accueil</button>
+<button class="nav-btn" data-page="catalogue" onclick="showPage('catalogue')">📚 Catalogue</button>
+<button class="nav-btn" data-page="dashboard" onclick="showPage('dashboard')">📊 Dashboard</button>
+<button class="nav-btn user-btn" data-page="login" onclick="showPage('login')" id="loginBtnTop">👤 Se connecter</button>
+</nav>
+</header>
+
+<!-- ============ PAGE ACCUEIL ============ -->
+<div class="page active" id="page-accueil">
+<div class="wrap">
+<div class="hero">
+<h1>Apprends le code<br><span>comme un pro.</span></h1>
+<p>Python, HTML, CSS, JavaScript, PHP, C, Algorithme, Frameworks & SQL. Vidéos, PDF et Quiz pour chaque module.</p>
+<div class="hero-btns"><button class="h1" onclick="showPage('catalogue')">▶ Commencer un cours</button><button class="h2" onclick="showPage('dashboard')">📊 Mon Dashboard</button></div>
+<div class="stats"><div class="stat"><b>10</b><small>Cours</small></div><div class="stat"><b id="statMod">33</b><small>Modules</small></div><div class="stat"><b id="statVid">36</b><small>Vidéos</small></div><div class="stat"><b>50 Q</b><small>Quiz / Cours</small></div></div>
+</div>
+<h2>🔥 Cours populaires</h2>
+<div id="populaires" class="grid"></div>
+<h2>❤️ Mes favoris</h2>
+<div id="favoris-accueil" class="grid"></div>
+</div>
+</div>
+
+<!-- ============ PAGE CATALOGUE ============ -->
+<div class="page" id="page-catalogue">
+<div class="wrap">
+<input class="search" id="search" placeholder="🔍 Rechercher un cours, un module..." oninput="afficherCatalogue()">
+<div class="cats" id="cats"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>📚 Catalogue</h2><span id="progGlobal" style="font-size:13px;color:#0284c7;font-weight:800"></span></div>
+<div id="catalogue" class="grid"></div>
+</div>
+</div>
+
+<!-- ============ PAGE DASHBOARD ============ -->
+<div class="page" id="page-dashboard">
+<div class="wrap">
+<h2>📊 Mon Dashboard</h2>
+<div class="dash-card"><h3>👋 <span id="dashNom">Bienvenue</span></h3><p id="dashSous" style="color:#64748b;font-size:14px">Voici ta progression.</p><div class="progress" style="height:12px"><div id="dashBar" style="width:0%"></div></div><p id="dashPct" style="font-weight:800;margin-top:8px">0%</p></div>
+<div class="dash-card"><h3>✅ Ma progression par cours</h3><div id="dashCours"></div></div>
+<div class="dash-card"><h3>❤️ Mes favoris</h3><div id="dashFav"></div></div>
+<div class="dash-card"><h3>📝 Mes Quiz</h3><div id="dashQuiz"></div><p style="font-size:12px;color:#64748b;margin-top:8px">Chaque quiz : 50 questions, 60 minutes, 3 tentatives max.</p></div>
+<div class="dash-card"><button class="btn2" onclick="if(confirm('Effacer toute ma progression ?')){localStorage.clear();location.reload()}">🗑 Effacer ma progression</button></div>
+</div>
+</div>
+
+<!-- ============ PAGE SE CONNECTER ============ -->
+<div class="page" id="page-login">
+<div class="wrap">
+<div class="login-box" id="loginBox">
+<h2 style="margin:0">👤 Se connecter</h2><p style="color:#64748b;font-size:14px;margin:6px 0 12px">Entre ton nom pour sauvegarder ta progression.</p>
+<input id="nomInput" placeholder="Ton nom, ex : Saliou">
+<input id="emailInput" placeholder="Ton email (optionnel)">
+<button class="btn" onclick="seConnecter()">✅ Se connecter</button>
+<p style="font-size:12px;color:#94a3b8;margin-top:10px">Sauvegardé sur ton téléphone / navigateur. Pas besoin de mot de passe.</p>
+</div>
+<div class="login-box" id="logoutBox" style="display:none">
+<h2 style="margin:0">👋 <span id="nomConnecte"></span></h2><p style="color:#64748b;font-size:14px;margin:8px 0">Tu es connecté. Ta progression est sauvegardée.</p>
+<button class="btn" onclick="showPage('dashboard')">📊 Voir mon Dashboard</button>
+<button class="btn2" onclick="seDeconnecter()">🚪 Se déconnecter</button>
+</div>
+</div>
+</div>
+
+<div id="detail"><h3 id="titre"></h3><div id="contenu"></div><button class="btn2" onclick="fermer()">✖ Fermer</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- BOTTOM NAV : TEL + TABLETTE SEULEMENT, 3 BOUTONS -->
+<nav class="bottom-nav">
+<button class="bn active" data-page="accueil" onclick="showPage('accueil')"><span>🏠</span>Accueil</button>
+<button class="bn" data-page="catalogue" onclick="showPage('catalogue')"><span>📚</span>Catalogue</button>
+<button class="bn" data-page="dashboard" onclick="showPage('dashboard')"><span>📊</span>Dashboard</button>
+<button class="bn" data-page="login" onclick="showPage('login')"><span>👤</span>Connexion</button>
+</nav>
+
+<script>
+const COURS = {
+python:{nom:"Python - Complet",cat:"Python",niveau:"Débutant",desc:"Apprends Python de zéro avec le livre de Swinnen.",img:"rfscVS0vtbw",
+modules:[
+{m:"Module 1 - Introduction Python", pdf:{t:"Apprendre Python 3 - Livre Complet",url:"PDF/python/apprendre_python3_5.pdf"}, videos:[{t:"1 - Introduction Python",id:"rfscVS0vtbw"}]},
+{m:"Module 2 - Variables Python", pdf:{t:"Apprendre Python 3 - Variables",url:"PDF/python/apprendre_python3_5.pdf"}, videos:[{t:"2 - Variables Python",id:"_uQrJ0TkZlc"}]},
+{m:"Module 3 - Boucles + Fonctions", pdf:{t:"Apprendre Python 3 - Boucles",url:"PDF/python/apprendre_python3_5.pdf"}, videos:[{t:"3 - Boucles Python",id:"6iF8Xb7Z3wQ"},{t:"4 - Fonctions Python",id:"9Os0o3wzS_I"}]}
+],
+quizBase:[
+{q:"Comment afficher Bonjour en Python ?",opts:["print('Bonjour')","echo Bonjour","console.log('Bonjour')","alert('Bonjour')"],rep:0},
+{q:"Python est un langage ?",opts:["Compilé uniquement","Interprété","Que pour le web","Que pour mobile"],rep:1},
+{q:"x = 5 en Python, c'est ?",opts:["Une variable","Une fonction","Une classe","Un fichier"],rep:0},
+{q:"Pour faire une condition ?",opts:["if","when","check","si"],rep:0},
+{q:"Pour faire une boucle ?",opts:["for","loop","repeat","while loop"],rep:0},
+{q:"Comment créer une liste ?",opts:["[1,2,3]","{1,2,3}","(1,2,3)","<1,2,3>"],rep:0},
+{q:"Fonction pour la taille ?",opts:["len()","size()","count()","length()"],rep:0},
+{q:"True veut dire ?",opts:["Vrai","Faux","Zéro","Rien"],rep:0},
+{q:"Pour définir une fonction ?",opts:["def","function","func","define"],rep:0},
+{q:"Commentaire en Python ?",opts:["# commentaire","// commentaire","<!-- commentaire -->","/* commentaire */"],rep:0}]},
+html:{nom:"HTML 5 - Complet",cat:"HTML 5",niveau:"Débutant",desc:"Crée ton premier site web avec HTML 5.",img:"qz0aGYrrlhU",
+modules:[
+{m:"Module 1 - Introduction HTML", pdf:{t:"Seq1 - HTML 5",url:"PDF/html 5/Seq1_HTML5.pdf"}, videos:[{t:"1 - Introduction HTML",id:"qz0aGYrrlhU"}]},
+{m:"Module 2 - Balises + Structure", pdf:{t:"Seq2 - HTML 5",url:"PDF/html 5/Seq2_HTML5.pdf"}, videos:[{t:"2 - Balises + Structure",id:"pQN-pnXPaVg"}]},
+{m:"Module 3 - Formulaires + Tableaux", pdf:{t:"Seq3 - HTML 5",url:"PDF/html 5/Seq3_HTML5.pdf"}, videos:[{t:"3 - Formulaires + Tableaux",id:"UB1O30fR-EE"}]},
+{m:"Module 4 - Sémantique + Projet", pdf:{t:"Seq4 - HTML 5",url:"PDF/html 5/Seq4_HTML5.pdf"}, videos:[{t:"4 - HTML 5 - Sémantique",id:"G3e-cpL7ofc"},{t:"5 - Projet Page HTML",id:"kUMe1FH4CHg"}]}
+],
+quizBase:[
+{q:"Quelle balise pour un grand titre ?",opts:["<p>","<h1>","<div>","<span>"],rep:1},
+{q:"Quelle balise pour un lien ?",opts:["<link>","<a>","<href>","<url>"],rep:1},
+{q:"Quelle balise pour une image ?",opts:["<img>","<pic>","<image>","<photo>"],rep:0},
+{q:"Quelle balise pour un paragraphe ?",opts:["<p>","<h1>","<div>","<para>"],rep:0},
+{q:"HTML veut dire ?",opts:["HyperText Markup Language","High Text Machine Language","Hyper Tool Markup Language","Home Text Markup Language"],rep:0},
+{q:"Quelle balise pour un bouton ?",opts:["<button>","<btn>","<click>","<action>"],rep:0},
+{q:"Pour faire une liste ?",opts:["<ul>","<list>","<ol-list>","<li-list>"],rep:0},
+{q:"La balise <head> contient ?",opts:["Les infos de la page","Le contenu visible","Les images","Les vidéos"],rep:0},
+{q:"Quelle balise pour un tableau ?",opts:["<table>","<tab>","<grid>","<box>"],rep:0},
+{q:"Pour aller à la ligne ?",opts:["<br>","<lb>","<line>","<nl>"],rep:0}]},
+css:{nom:"CSS 3 - Complet",cat:"CSS 3",niveau:"Débutant",desc:"Habille tes sites avec CSS 3 : couleurs, Flexbox, Grid, Responsive.",img:"yfoY53QXEnI",
+modules:[
+{m:"Module 1 - Introduction CSS", pdf:{t:"Seq1 - CSS 3",url:"PDF/css 3/Seq1_CSS3.pdf"}, videos:[{t:"1 - Introduction CSS",id:"yfoY53QXEnI"},{t:"2 - Selecteurs + Box Model",id:"1Rs2ND1ryYc"}]},
+{m:"Module 2 - Flexbox + Grid + Responsive", pdf:{t:"Seq2 - CSS 3",url:"PDF/css 3/Seq2_CSS3.pdf"}, videos:[{t:"3 - Flexbox + Grid",id:"0afZj1G0B8k"},{t:"4 - Responsive CSS",id:"D-h8L5hgW2Y"}]}
+],
+quizBase:[
+{q:"CSS sert à ?",opts:["Créer la structure","Styliser la page","Créer une base de données","Faire du serveur"],rep:1},
+{q:"Pour changer la couleur du texte ?",opts:["color","background","font","border"],rep:0},
+{q:"Flexbox sert à ?",opts:["Faire des calculs","Aligner et disposer les éléments","Créer une base de données","Faire du PHP"],rep:1},
+{q:"Pour changer le fond ?",opts:["background","color","font-size","margin"],rep:0},
+{q:"Pour changer la taille du texte ?",opts:["font-size","font-color","text-size","size"],rep:0},
+{q:"En CSS, .ma-classe c'est ?",opts:["Une classe","Un id","Une balise","Un fichier"],rep:0},
+{q:"#mon-id en CSS c'est ?",opts:["Un id","Une classe","Une balise","Un commentaire"],rep:0},
+{q:"Pour centrer avec Flexbox ?",opts:["justify-content: center","align: middle","center: true","flex: center"],rep:0},
+{q:"Responsive veut dire ?",opts:["S'adapte à l'écran","Toujours pareil","Que sur téléphone","Que sur PC"],rep:0},
+{q:"margin en CSS ?",opts:["Espace extérieur","Espace intérieur","Couleur","Taille du texte"],rep:0}]},
+javascript:{nom:"JavaScript - Complet",cat:"JavaScript",niveau:"Débutant",desc:"Rends tes sites interactifs avec JavaScript.",img:"PkZNo7MFNFg",
+modules:[
+{m:"Chap1 - Introduction JS", pdf:{t:"Chap1 - JavaScript",url:"PDF/javascript/Chap1_JS.pdf"}, videos:[{t:"1 - Introduction JavaScript",id:"PkZNo7MFNFg"}]},
+{m:"Chap2 - Variables + Fonctions", pdf:{t:"Chap2 - JavaScript",url:"PDF/javascript/Chap2_JS.pdf"}, videos:[{t:"2 - Variables + Fonctions",id:"W6NZfCO5SIk"}]},
+{m:"Chap3 - Conditions + Boucles", pdf:{t:"Chap3 - JavaScript",url:"PDF/javascript/Chap3_JS.pdf"}, videos:[{t:"3 - Conditions + Boucles JS",id:"W6NZfCO5SIk"}]},
+{m:"Chap4 - DOM", pdf:{t:"Chap4 - JavaScript",url:"PDF/javascript/Chap4_JS.pdf"}, videos:[{t:"4 - DOM JavaScript",id:"0ik6X4DJKCc"}]},
+{m:"Chap5 - Projets JS", pdf:{t:"Chap5 - JavaScript",url:"PDF/javascript/Chap5_JS.pdf"}, videos:[{t:"5 - Projet JavaScript",id:"0ik6X4DJKCc"}]}
+],
+quizBase:[
+{q:"Comment afficher en JS ?",opts:["print()","console.log()","echo","printf()"],rep:1},
+{q:"Pour déclarer une variable ?",opts:["let nom","$nom","var_nom","nom:"],rep:0},
+{q:"DOM, c'est ?",opts:["La structure de la page dans le navigateur","Une base de données","Un langage","Un serveur"],rep:0},
+{q:"Pour créer une fonction ?",opts:["function","def","func","create"],rep:0},
+{q:"En JS, === veut dire ?",opts:["Égal en valeur et en type","Juste égal","Différent","Supérieur"],rep:0},
+{q:"Pour récupérer un élément par id ?",opts:["getElementById","getId","findId","selectId"],rep:0},
+{q:"Un tableau en JS ?",opts:["[1,2,3]","{1,2,3}","<1,2,3>","(1,2,3)"],rep:0},
+{q:"Pour ajouter un clic ?",opts:["addEventListener('click')","onClick()","clickEvent","addClick"],rep:0},
+{q:"En JS, null veut dire ?",opts:["Aucune valeur","Zéro","Texte vide","Erreur"],rep:0},
+{q:"Pour répéter en JS ?",opts:["for","if","def","class"],rep:0}]},
+php:{nom:"PHP - Complet",cat:"PHP",niveau:"Débutant",desc:"Crée des sites dynamiques avec PHP & MySQL.",img:"OK_JCtrrv-c",
+modules:[
+{m:"SEQ 01 - PHP de Base", pdf:{t:"SEQ 01 - LANGAGE PHP DE BASE",url:"PDF/php/SEQ 01 - LANGAGE PHP DE BASE.pdf"}, videos:[{t:"1 - Introduction PHP",id:"OK_JCtrrv-c"}]},
+{m:"SEQ 02 - Variables PHP", pdf:{t:"SEQ 02 - LANGAGE PHP DE BASE",url:"PDF/php/SEQ 02 - LANGAGE PHP DE BASE.pdf"}, videos:[{t:"2 - Variables PHP",id:"OVTnj3hcHuc"}]},
+{m:"SEQ 03 - Conditions + Boucles", pdf:{t:"COURS SEQ 03 - LANGAGE PHP DE BASE",url:"PDF/php/COURS SEQ 03 - LANGAGE PHP DE BASE.pdf"}, videos:[{t:"3 - Conditions PHP",id:"OVTnj3hcHuc"}]},
+{m:"SEQ 04 - Formulaires PHP", pdf:{t:"COURS SEQ 04 - LANGAGE PHP DE BASE",url:"PDF/php/COURS SEQ 04 - LANGAGE PHP DE BASE.pdf"}, videos:[{t:"4 - Formulaires PHP",id:"8jLOx1hD_-A"}]},
+{m:"SEQ 05 - PHP + MySQL", pdf:{t:"COURS SEQ 05 - LANGAGE PHP DE BASE",url:"PDF/php/COURS SEQ 05 - LANGAGE PHP DE BASE.pdf"}, videos:[{t:"5 - PHP + MySQL",id:"8jLOx1hD_-A"}]}
+],
+quizBase:[
+{q:"PHP commence par ?",opts:["<php","<?php","<script>","<php?>"],rep:1},
+{q:"PHP s'exécute ?",opts:["Côté navigateur","Côté serveur","Sur le téléphone","Dans le PDF"],rep:1},
+{q:"Une variable en PHP commence par ?",opts:["$","#","@","&"],rep:0},
+{q:"Pour afficher en PHP ?",opts:["echo","print Python","console.log","printf C"],rep:0},
+{q:"Pour récupérer un formulaire ?",opts:["$_POST","$_GET uniquement","$form","$_DATA"],rep:0},
+{q:"PHP + MySQL sert à ?",opts:["Stocker des données","Faire du design","Faire des images","Faire du montage"],rep:0},
+{q:"En PHP, // c'est ?",opts:["Un commentaire","Une division","Un lien","Une erreur"],rep:0},
+{q:"Pour inclure un fichier PHP ?",opts:["include","import","add","require-file"],rep:0},
+{q:"En PHP, . pour ?",opts:["Concaténer des textes","Additionner","Comparer","Diviser"],rep:0},
+{q:"Une session en PHP ?",opts:["Garder des infos d'un utilisateur","Une image","Un bouton","Un PDF"],rep:0}]},
+langageC:{nom:"Langage C - Complet",cat:"Langage C",niveau:"Débutant",desc:"Apprends le Langage C : bases, tableaux, chapitre 3.",img:"Cp1pE0Yb2aA",
+modules:[
+{m:"Module 1 - Introduction C", pdf:{t:"LANGAGE C - Cours Complet",url:"PDF/langageC/LANGAGE C.pdf"}, videos:[{t:"1 - Introduction Langage C",id:"Cp1pE0Yb2aA"}]},
+{m:"Module 2 - Variables + Tableaux", pdf:{t:"Les Tableaux en C",url:"PDF/langageC/Les Tableaux.pdf"}, videos:[{t:"2 - Variables en C",id:"KJgsSFOSQv0"},{t:"3 - Tableaux en C",id:"55l-aZ7_FqA"}]},
+{m:"Module 3 - Chapitre 3 C", pdf:{t:"Chapitre 3 - Langage C",url:"PDF/langageC/Chapitre 3 Langage C.pdf"}, videos:[{t:"4 - Chapitre 3 - Fonctions C",id:"KJgsSFOSQv0"}]}
+],
+quizBase:[
+{q:"En C, pour afficher, on utilise ?",opts:["print()","printf()","echo","console.log"],rep:1},
+{q:"Un tableau en C, c'est ?",opts:["Une seule valeur","Plusieurs valeurs du même type","Un fichier","Un PDF"],rep:1},
+{q:"Une variable entière en C ?",opts:["int","string","float pour texte","char pour nombre"],rep:0},
+{q:"En C, le point de départ ?",opts:["main()","start()","begin()","init()"],rep:0},
+{q:"Pour déclarer un entier ?",opts:["int age;","integer age;","var age;","$age"],rep:0},
+{q:"En C, ; sert à ?",opts:["Terminer une instruction","Commenter","Faire une boucle","Rien"],rep:0},
+{q:"Pour inclure stdio ?",opts:["#include <stdio.h>","import stdio","add stdio","require stdio"],rep:0},
+{q:"Un char en C ?",opts:["Un caractère","Un nombre décimal","Un tableau","Un fichier"],rep:0},
+{q:"Pour faire une condition en C ?",opts:["if","when","check","si"],rep:0},
+{q:"Pour faire une boucle en C ?",opts:["for","loop","repeat","while loop"],rep:0}]},
+algorithme:{nom:"Algorithme - Complet",cat:"Algorithme",niveau:"Débutant",desc:"Enregistrements, Tableaux, Pointeurs et Listes.",img:"8hly31xKli0",
+modules:[
+{m:"Seq1 - Enregistrements", pdf:{t:"Seq1 - Enregistrements",url:"PDF/algorithme/Seq1_Enregistrements.pdf"}, videos:[{t:"1 - Enregistrements",id:"8hly31xKli0"}]},
+{m:"Seq2 - Tableaux", pdf:{t:"Seq2 - Tableaux",url:"PDF/algorithme/Seq2_Tableaux.pdf"}, videos:[{t:"2 - Tableaux",id:"6iF8Xb7Z3wQ"}]},
+{m:"Seq3 - Pointeurs et Listes", pdf:{t:"Seq3 - Pointeurs et Listes",url:"PDF/algorithme/Seq3_Pointeurs_Listes.pdf"}, videos:[{t:"3 - Pointeurs et Listes",id:"8hly31xKli0"}]},
+{m:"Seq3 - Diapos", pdf:{t:"Seq3 - Pointeurs et Listes (Diapos)",url:"PDF/algorithme/Seq3_Pointeurs_Listes_Diapos.pdf"}, videos:[{t:"4 - Pointeurs - Diapos",id:"6iF8Xb7Z3wQ"}]}
+],
+quizBase:[
+{q:"Un enregistrement sert à ?",opts:["Regrouper plusieurs données différentes","Faire une boucle","Afficher un texte","Créer un PDF"],rep:0},
+{q:"Un tableau, c'est ?",opts:["Une seule valeur","Une collection de valeurs du même type","Un fichier PDF","Un bouton"],rep:1},
+{q:"Un pointeur, c'est ?",opts:["Une variable qui contient une adresse mémoire","Un bouton","Un type de boucle","Un fichier"],rep:0},
+{q:"Dans une liste chaînée, chaque élément pointe vers ?",opts:["Le premier","Le suivant","Aucun","Le dernier seulement"],rep:1},
+{q:"Un algorithme, c'est ?",opts:["Une suite d'étapes pour résoudre un problème","Un langage","Un ordinateur","Un PDF"],rep:0},
+{q:"Pour tester une condition ?",opts:["Si ... Alors","Pour ... Faire","Tant que","Afficher"],rep:0},
+{q:"Une boucle sert à ?",opts:["Répéter des actions","Afficher une seule fois","Arrêter le programme","Créer un fichier"],rep:0},
+{q:"Une variable, c'est ?",opts:["Un espace qui stocke une valeur","Un bouton","Un fichier","Un écran"],rep:0},
+{q:"Pour comparer en algorithme ?",opts:["=","==","<-","->"],rep:1},
+{q:"Le début d'un algorithme ?",opts:["Début","Fin","Stop","Erreur"],rep:0}]},
+frameworksClient:{nom:"Frameworks JS Côté Client - Complet",cat:"Frameworks Client",niveau:"Intermédiaire",desc:"Frameworks Web Côté Client : SEQ 01, SEQ 02, SEQ 03.",img:"PkZNo7MFNFg",
+modules:[
+{m:"SEQ 01 - Frameworks Client", pdf:{t:"SEQ 01 - FRAMEWORKS WEB CÔTE CLIENT",url:"PDF/fromworkjs-cote-client/SEQ 01_FRAMEWORKS WEB CÔTE CLIENT.pdf"}, videos:[{t:"1 - Frameworks Client - Introduction",id:"PkZNo7MFNFg"}]},
+{m:"SEQ 02 - Composants", pdf:{t:"SEQ 02 - FRAMEWORKS WEB CÔTE CLIENT",url:"PDF/fromworkjs-cote-client/SEQ 02_FRAMEWORKS WEB CÔTE CLIENT.pdf"}, videos:[{t:"2 - Composants",id:"0ik6X4DJKCc"}]},
+{m:"SEQ 03 - Projets Client", pdf:{t:"SEQ 03 - FRAMEWORKS WEB CÔTE CLIENT",url:"PDF/fromworkjs-cote-client/SEQ 03_FRAMEWORKS WEB CÔTE CLIENT.pdf"}, videos:[{t:"3 - Projet Client",id:"0ik6X4DJKCc"}]}
+],
+quizBase:[
+{q:"Un framework côté client s'exécute ?",opts:["Côté serveur","Côté navigateur","Sur la base de données","Dans le PDF"],rep:1},
+{q:"Lequel est un framework JS côté client ?",opts:["Express","React","MySQL","PHP"],rep:1},
+{q:"CÔTE CLIENT veut dire ?",opts:["Dans le navigateur de l'utilisateur","Sur le serveur","Dans le PDF","Dans la base"],rep:0},
+{q:"Un composant, c'est ?",opts:["Un morceau réutilisable de page","Un fichier PDF","Une base de données","Un serveur"],rep:0},
+{q:"Le DOM, c'est ?",opts:["La structure de la page","Un serveur","Un PDF","Une base"],rep:0},
+{q:"Pour changer le texte avec JS ?",opts:["textContent","textChange","editText","setText"],rep:0},
+{q:"React utilise ?",opts:["Des composants","Des tables SQL","Du PHP","Du C"],rep:0},
+{q:"Côté client, on utilise surtout ?",opts:["HTML / CSS / JS","PHP / MySQL","C / Java","SQL"],rep:0},
+{q:"Un événement click, c'est ?",opts:["Quand l'utilisateur clique","Quand la page se ferme","Quand le serveur démarre","Quand le PDF s'ouvre"],rep:0},
+{q:"Pour cacher un élément ?",opts:["display: none","hide: true","visible: false","show: no"],rep:0}]},
+frameworksServeur:{nom:"Frameworks JS Côté Serveur - Complet",cat:"Frameworks Serveur",niveau:"Intermédiaire",desc:"Frameworks Web Côté Serveur : Chapitre 1 à 4.",img:"Oe421EPjeBE",
+modules:[
+{m:"Chapitre 1 - Introduction Serveur", pdf:{t:"Chapitre 1 - Frameworks Côté Serveur",url:"PDF/fromworkjs-coté-serveur/Chapitre 1 (1).pdf"}, videos:[{t:"1 - Node.js Introduction",id:"Oe421EPjeBE"}]},
+{m:"Chapitre 2 - Express", pdf:{t:"Chapitre 2 - Frameworks Côté Serveur",url:"PDF/fromworkjs-coté-serveur/Chapitre 2.pdf"}, videos:[{t:"2 - Express - Premier serveur",id:"fBNz5xF-Kx4"}]},
+{m:"Chapitre 3 - Routes", pdf:{t:"Chapitre 3 - Frameworks Côté Serveur",url:"PDF/fromworkjs-coté-serveur/Chapitre 3.pdf"}, videos:[{t:"3 - Routes",id:"TlB_eWDSMt4"}]},
+{m:"Chapitre 4 - CRUD API", pdf:{t:"Chapitre 4 - Frameworks Côté Serveur",url:"PDF/fromworkjs-coté-serveur/Chapitre 4.pdf"}, videos:[{t:"4 - CRUD API",id:"TlB_eWDSMt4"}]}
+],
+quizBase:[
+{q:"Un framework côté serveur s'exécute ?",opts:["Côté navigateur","Côté serveur","Dans le PDF","Dans le CSS"],rep:1},
+{q:"Lequel est côté serveur ?",opts:["React","Express / Node.js","CSS","HTML"],rep:1},
+{q:"CÔTÉ SERVEUR veut dire ?",opts:["Dans le navigateur","Sur le serveur qui répond","Dans le téléphone","Dans le PDF"],rep:1},
+{q:"Express sert à ?",opts:["Créer un serveur web","Faire du design","Faire des images","Faire du montage"],rep:0},
+{q:"Une route en Express, c'est ?",opts:["Une URL qui répond","Un fichier PDF","Une image","Un bouton"],rep:0},
+{q:"Pour démarrer un serveur Node ?",opts:["app.listen(3000)","app.start()","server.go()","node.start()"],rep:0},
+{q:"Une API REST, c'est ?",opts:["Des URLs pour envoyer / recevoir des données","Un PDF","Un design","Une image"],rep:0},
+{q:"GET en API, c'est pour ?",opts:["Lire des données","Supprimer tout","Faire du design","Créer un PDF"],rep:0},
+{q:"POST en API, c'est pour ?",opts:["Envoyer / créer des données","Lire seulement","Faire du CSS","Ouvrir un PDF"],rep:0},
+{q:"Le port 3000, c'est ?",opts:["Le port où le serveur écoute","Un fichier","Une image","Un bouton"],rep:0}]},
+sql:{nom:"SQL - Complet",cat:"SQL",niveau:"Débutant",desc:"Bases de données, SGBD, Algèbre Relationnelle, DML.",img:"8u1o-2Tc2vY",
+modules:[
+{m:"Sequence 2 - SGBD", pdf:{t:"Sequence 2 - SGBD",url:"PDF/sql/sequence2-SGBD.pdf"}, videos:[{t:"1 - Introduction SGBD",id:"HXV3zeQKqGY"}]},
+{m:"Sequence 11 - Algèbre Relationnelle", pdf:{t:"Sequence 11 - Rappel Algèbre Relationnelle",url:"PDF/sql/sequence11-Rappel_AlgèbreRelationnelle.pdf"}, videos:[{t:"2 - Algèbre Relationnelle",id:"7S_tz1z_5bA"}]},
+{m:"Sequence 33 - DML", pdf:{t:"Sequence 33 - DML",url:"PDF/sql/sequence33-DML.pdf"}, videos:[{t:"3 - DML - SELECT / INSERT",id:"7S_tz1z_5bA"},{t:"4 - Bases de données",id:"8u1o-2Tc2vY"}]}
+],
+quizBase:[
+{q:"SQL sert à ?",opts:["Faire du design","Gérer les bases de données","Faire du montage","Faire des images"],rep:1},
+{q:"Pour afficher toutes les données ?",opts:["SELECT * FROM table","GET table","SHOW table","OPEN table"],rep:0},
+{q:"SGBD veut dire ?",opts:["Système de Gestion de Base de Données","Site Web","Serveur","Super Gestion"],rep:0},
+{q:"Pour filtrer en SQL ?",opts:["WHERE","FILTER","IF","WHEN"],rep:0},
+{q:"Pour ajouter une ligne ?",opts:["INSERT INTO","ADD INTO","PUT INTO","CREATE INTO"],rep:0},
+{q:"Pour modifier ?",opts:["UPDATE","CHANGE","EDIT","MODIFY"],rep:0},
+{q:"Pour supprimer ?",opts:["DELETE","REMOVE","DROP LINE","ERASE"],rep:0},
+{q:"Une clé primaire ?",opts:["Identifie chaque ligne de façon unique","Un mot de passe","Un fichier","Un bouton"],rep:0},
+{q:"DML, c'est ?",opts:["Manipulation des données","Design","Serveur","PDF"],rep:0},
+{q:"Une table, c'est ?",opts:["Des lignes et des colonnes","Un fichier PDF","Une image","Un bouton"],rep:0}]}
+};
+
+let filtreCat="Tous", quizState=null, timerId=null;
+function toast(m){let t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200);}
+function fermer(){ if(timerId){clearInterval(timerId); timerId=null;} document.getElementById("detail").style.display="none"; }
+
+/* NAVIGATION PAGES */
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page-"+page).classList.add("active");
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+document.querySelectorAll(".bn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+if(page==="dashboard") afficherDashboard();
+if(page==="accueil") afficherAccueil();
+if(page==="login") majLogin();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* LOGIN */
+function getUser(){ return localStorage.getItem("user_nom")||""; }
+function seConnecter(){
+let nom=document.getElementById("nomInput").value.trim();
+if(!nom){toast("⚠️ Entre ton nom d'abord");return;}
+localStorage.setItem("user_nom",nom);
+localStorage.setItem("user_email",document.getElementById("emailInput").value.trim());
+toast("✅ Bienvenue "+nom+" !"); majLogin(); afficherCatalogue(); afficherAccueil(); showPage("dashboard");
+}
+function seDeconnecter(){ localStorage.removeItem("user_nom"); localStorage.removeItem("user_email"); toast("🚪 Déconnecté"); majLogin(); afficherCatalogue(); }
+function majLogin(){
+let nom=getUser();
+document.getElementById("hello").innerText = nom? "Bonjour, "+nom : "Apprends à ton rythme";
+document.getElementById("loginBtnTop").innerText = nom? "👤 "+nom : "👤 Se connecter";
+document.getElementById("loginBox").style.display = nom? "none":"block";
+document.getElementById("logoutBox").style.display = nom? "block":"none";
+if(nom) document.getElementById("nomConnecte").innerText=nom;
+}
+
+/* FAV + PROGRESSION */
+function getFav(){ try{return JSON.parse(localStorage.getItem("favoris")||"[]")}catch(e){return []} }
+function toggleFav(key,ev){ ev.stopPropagation(); let f=getFav(); if(f.includes(key)) f=f.filter(x=>x!==key); else f.push(key); localStorage.setItem("favoris",JSON.stringify(f)); afficherCatalogue(); afficherAccueil(); toast(f.includes(key)?"❤️ Ajouté aux favoris":"💔 Retiré des favoris"); }
+function isDone(course,idx){ return localStorage.getItem("done_"+course+"_"+idx)==="1"; }
+function toggleDone(course,idx){ let k="done_"+course+"_"+idx; if(localStorage.getItem(k)==="1") localStorage.removeItem(k); else localStorage.setItem(k,"1"); ouvrir(course,'cours'); afficherCatalogue(); afficherAccueil(); }
+function progCourse(c){ let done=c.modules.filter((_,i)=>isDone(c.key,i)).length; return Math.round(done/c.modules.length*100); }
+function carteHTML(key){
+let c=COURS[key]; c.key=key; let favs=getFav(); let tent=parseInt(localStorage.getItem("tent_"+key)||"0");
+let nbVideos=c.modules.reduce((s,m)=>s+m.videos.length,0); let pct=progCourse(c);
+return `<div class="card"><div class="card-img"><img src="https://img.youtube.com/vi/${c.img}/hqdefault.jpg"><button class="fav ${favs.includes(key)?'on':''}" onclick="toggleFav('${key}',event)">${favs.includes(key)?'❤️':'🤍'}</button><span class="duree">🎥 ${nbVideos} vidéos • 📚 ${c.modules.length} modules</span></div><div class="card-body"><span class="badge">${c.cat} • ${c.niveau}</span><h3>${c.nom}</h3><p>${c.desc}</p><p class="meta">📄 ${c.modules.length} PDF • 📝 Quiz : 50 Q / 60 min • Tentatives : ${tent}/3</p><div class="progress"><div style="width:${pct}%"></div></div><div class="prog-txt">${pct===100?'🏆 Cours terminé !':pct>0?`✅ ${pct}% terminé`:'▶ Pas encore commencé'}</div><button class="btn" onclick="ouvrir('${key}','cours')">▶ Voir le Cours</button><button class="btn2" onclick="ouvrir('${key}','pdf')">📄 PDF ${c.cat}</button><button class="btn2" onclick="ouvrir('${key}','quiz')">📝 Quiz ${c.cat} - 50 Q / 60 min</button></div></div>`;
+}
+function afficherAccueil(){
+let favs=getFav();
+document.getElementById("populaires").innerHTML=["python","html","javascript"].map(k=>carteHTML(k)).join("");
+document.getElementById("favoris-accueil").innerHTML = favs.length? favs.map(k=>carteHTML(k)).join("") : "<p style='color:#64748b'>Aucun favori. Clique sur 🤍 sur un cours.</p>";
+let tm=0,tv=0; for(let k in COURS){ tm+=COURS[k].modules.length; tv+=COURS[k].modules.reduce((s,m)=>s+m.videos.length,0); }
+document.getElementById("statMod").innerText=tm; document.getElementById("statVid").innerText=tv;
+}
+function afficherDashboard(){
+let nom=getUser();
+document.getElementById("dashNom").innerText = nom? "Bonjour, "+nom : "Bienvenue";
+document.getElementById("dashSous").innerText = nom? "Voici ta progression, "+nom+"." : "Connecte-toi pour sauvegarder ton nom.";
+let totalMod=0,totalDone=0; for(let k in COURS){ totalMod+=COURS[k].modules.length; totalDone+=COURS[k].modules.filter((_,i)=>isDone(k,i)).length; }
+let pct= totalMod? Math.round(totalDone/totalMod*100):0;
+document.getElementById("dashBar").style.width=pct+"%"; document.getElementById("dashPct").innerText=pct+"% terminé - "+totalDone+"/"+totalMod+" modules";
+document.getElementById("dashCours").innerHTML = Object.keys(COURS).map(k=>{ let c=COURS[k]; c.key=k; return `<div class="dash-row"><span>${c.nom}</span><b>${progCourse(c)}%</b></div>`; }).join("");
+let favs=getFav();
+document.getElementById("dashFav").innerHTML = favs.length? favs.map(k=>`<div class="dash-row"><span>❤️ ${COURS[k].nom}</span><button style="border:none;background:#0ea5e9;color:#fff;padding:6px 12px;border-radius:20px;cursor:pointer" onclick="ouvrir('${k}','cours')">Voir</button></div>`).join("") : "<p style='color:#64748b;font-size:14px'>Aucun favori.</p>";
+document.getElementById("dashQuiz").innerHTML = Object.keys(COURS).map(k=>{ let tent=parseInt(localStorage.getItem("tent_"+k)||"0"); let last=localStorage.getItem("last_"+k)||"-"; return `<div class="dash-row"><span>📝 ${COURS[k].nom}</span><b>${tent}/3 • ${last}</b></div>`; }).join("");
+}
+function afficherCats(){
+let cats=["Tous","❤️ Favoris",...new Set(Object.values(COURS).map(c=>c.cat))];
+document.getElementById("cats").innerHTML=cats.map(cat=>`<button class="${cat===filtreCat?'active':''}" onclick="filtreCat='${cat}';afficherCats();afficherCatalogue()">${cat}</button>`).join("");
+}
+function afficherCatalogue(){
+const q=(document.getElementById("search")?.value||"").toLowerCase();
+let favs=getFav(); let totalMod=0,totalDone=0;
+for(let key in COURS){ totalMod+=COURS[key].modules.length; totalDone+=COURS[key].modules.filter((_,i)=>isDone(key,i)).length; }
+let pg=document.getElementById("progGlobal"); if(pg) pg.innerText = totalMod? `✅ Progression globale : ${Math.round(totalDone/totalMod*100)}% (${totalDone}/${totalMod})` : "";
+let html="";
+for(let key in COURS){
+let c=COURS[key];
+if(filtreCat==="❤️ Favoris" && !favs.includes(key)) continue;
+if(filtreCat!=="Tous" && filtreCat!=="❤️ Favoris" && c.cat!==filtreCat) continue;
+if(q && !c.nom.toLowerCase().includes(q) && !c.modules.some(m=>m.m.toLowerCase().includes(q))) continue;
+html+=carteHTML(key);
+}
+document.getElementById("catalogue").innerHTML=html||"<p>Aucun cours. Clique sur <b>Tous</b>.</p>";
+}
+function ouvrir(key,mode){
+const c=COURS[key]; c.key=key;
+document.getElementById("detail").style.display="block";
+const titre=document.getElementById("titre"); const contenu=document.getElementById("contenu");
+if(timerId){clearInterval(timerId); timerId=null;}
+if(mode==="cours"){
+titre.innerText="📚 "+c.nom+" - "+c.modules.length+" modules";
+let h=`<div style="background:#eff6ff;padding:10px;border-radius:12px;margin-bottom:12px;font-size:13px">✅ Progression : ${progCourse(c)}% • Clique sur <b>✅ Marquer terminé</b> quand tu finis un module.</div>`;
+c.modules.forEach((mod,i)=>{
+let done=isDone(key,i);
+h+=`<div class="mod-title">📚 ${mod.m} ${done?'✅':''}</div>`;
+mod.videos.forEach(v=>{ h+=`<a class="mod" href="https://www.youtube.com/watch?v=${v.id}" target="_blank"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg">${v.t}<br><span style="color:#0284c7">▶ Regarder la vidéo du module</span></a>`; });
+h+=`<a class="btn2" href="${encodeURI(mod.pdf.url)}" target="_blank">📄 PDF du module : ${mod.pdf.t}</a><button class="btn2 ${done?'done':''}" onclick="toggleDone('${key}',${i})">${done?'✅ Module terminé - Cliquer pour annuler':'✅ Marquer ce module comme terminé'}</button>`;
+});
+contenu.innerHTML=h;
+}
+if(mode==="pdf"){
+titre.innerText="📄 PDF - "+c.nom;
+contenu.innerHTML=c.modules.map(mod=>`<div class="mod"><b>📚 ${mod.m}</b><br>📄 ${mod.pdf.t}<br><br><a class="btn" href="${encodeURI(mod.pdf.url)}" target="_blank">📖 Ouvrir le PDF du module</a></div>`).join("");
+}
+if(mode==="quiz"){ demarrerQuiz(key); }
+}
+function melanger(arr){ let a=[...arr]; for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function construire50(base){ let qs=[]; while(qs.length<50){ let mel=melanger(base); for(let q of mel){ if(qs.length>=50) break; let idx=melanger(q.opts.map((_,i)=>i)); let no=idx.map(i=>q.opts[i]); let nr=idx.indexOf(q.rep); qs.push({q:q.q,opts:no,rep:nr}); } } return qs; }
+function demarrerQuiz(key){
+const c=COURS[key]; const titre=document.getElementById("titre"); const contenu=document.getElementById("contenu");
+let tent=parseInt(localStorage.getItem("tent_"+key)||"0");
+if(tent>=3){ titre.innerText="⛔ Quiz bloqué - "+c.nom; contenu.innerHTML=`<div class="mod"><b>Tu as déjà utilisé tes 3 tentatives maximum.</b><br><br><button class="btn2" onclick="if(confirm('Réinitialiser pour test ?')){localStorage.setItem('tent_${key}','0'); afficherCatalogue(); demarrerQuiz('${key}');}">🔄 Réinitialiser (Test)</button></div>`; return; }
+tent++; localStorage.setItem("tent_"+key,String(tent));
+quizState={type:key,questions:construire50(c.quizBase),index:0,reponses:new Array(50).fill(null),temps:60*60};
+titre.innerText="📝 Quiz - "+c.nom+" - 50 Q / 60 min"; afficherQuestion(); demarrerTimer(); afficherCatalogue();
+}
+function demarrerTimer(){ if(timerId) clearInterval(timerId); timerId=setInterval(()=>{ quizState.temps--; let t=document.getElementById("timer"); if(t){ let m=Math.floor(quizState.temps/60); let s=quizState.temps%60; t.innerText="⏱ Temps restant : "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+" • Tentative "+localStorage.getItem("tent_"+quizState.type)+"/3"; if(quizState.temps<=300) t.style.background="#f59e0b"; } if(quizState.temps<=0){ clearInterval(timerId); timerId=null; terminerQuiz(); } },1000); }
+function afficherQuestion(){
+const q=quizState.questions[quizState.index]; const contenu=document.getElementById("contenu");
+let m=Math.floor(quizState.temps/60); let s=quizState.temps%60; let pct=Math.round(quizState.index/50*100);
+contenu.innerHTML=`<div class="timer" id="timer">⏱ Temps restant : ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")} • Tentative ${localStorage.getItem("tent_"+quizState.type)}/3</div><div class="pbar"><div style="width:${pct}%"></div></div><div style="font-size:13px;margin-bottom:8px">Question ${quizState.index+1} / 50</div><div class="mod"><b>${q.q}</b>`+q.opts.map((o,i)=>`<button class="opt ${quizState.reponses[quizState.index]===i?'selected':''}" onclick="choisir(${i})">${o}</button>`).join("")+`</div><div style="display:flex;gap:8px"><button class="btn2" onclick="precedent()" ${quizState.index===0?'disabled':''}>⬅ Précédent</button><button class="btn" onclick="suivant()">${quizState.index===49?'✅ Terminer':'Suivant ➡'}</button></div>`;
+}
+function choisir(i){ quizState.reponses[quizState.index]=i; afficherQuestion(); }
+function precedent(){ if(quizState.index>0){quizState.index--; afficherQuestion();} }
+function suivant(){ if(quizState.index===49){ terminerQuiz(); return; } quizState.index++; afficherQuestion(); }
+function terminerQuiz(){
+if(timerId){clearInterval(timerId); timerId=null;}
+const c=COURS[quizState.type]; let score=0; quizState.questions.forEach((q,i)=>{ if(quizState.reponses[i]===q.rep) score++; });
+let note=Math.round(score/50*20); let msg=note>=10?"✅ Réussi !":"❌ Pas encore, révise et réessaie."; let tent=localStorage.getItem("tent_"+quizState.type);
+localStorage.setItem("last_"+quizState.type, score+"/50 ("+note+"/20)");
+document.getElementById("titre").innerText="🏆 Résultat - "+c.nom;
+document.getElementById("contenu").innerHTML=`<div class="mod"><b>${msg}</b><br><br>Score : ${score} / 50<br>Note : ${note} / 20<br>Tentative : ${tent} / 3</div><button class="btn" onclick="demarrerQuiz('${quizState.type}')">🔄 Refaire (${tent}/3)</button><button class="btn2" onclick="fermer();showPage('dashboard')">📊 Voir mon Dashboard</button>`;
+afficherCatalogue();
+}
+afficherCats(); afficherCatalogue(); afficherAccueil(); majLogin();
+</script>
+</body>
+</html>

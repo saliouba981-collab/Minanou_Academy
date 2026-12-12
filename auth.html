@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compte - Minanou Academy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#0f172a;color:#fff;min-height:100vh;padding:16px;padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}
+.logo{font-weight:900;font-size:22px}.logo b{color:#38bdf8}
+.logo small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
+header a{color:#fff;text-decoration:none;font-size:14px}
+.box{background:#1e293b;max-width:430px;margin:18px auto;padding:22px;border-radius:18px}
+.box h2{font-size:22px;margin-bottom:4px}
+.box p{color:#94a3b8;font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:11px;border:none;border-radius:25px;font-weight:800;cursor:pointer;background:#334155;color:#fff}
+.tabs button.active{background:#0ea5e9;color:#fff}
+label{font-size:13px;color:#cbd5e1}
+input{width:100%;padding:13px;border:none;border-radius:12px;margin:6px 0 12px;font-size:15px;background:#0f172a;color:#fff;outline:none}
+input::placeholder{color:#64748b}
+.btn{width:100%;padding:13px;border:none;border-radius:25px;background:#0ea5e9;color:#fff;font-weight:800;cursor:pointer;font-size:15px}
+.btn2{width:100%;padding:11px;border:none;border-radius:25px;background:#334155;color:#fff;font-weight:700;cursor:pointer;margin-top:8px}
+.msg{text-align:center;font-size:14px;min-height:20px;margin:8px 0;color:#fde68a}
+.divider{text-align:center;color:#64748b;font-size:13px;margin:14px 0}
+.compte{background:#0f172a;padding:14px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.8}
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px solid #334155;z-index:100}
+.bottom-nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;padding:10px 2px 8px;font-size:11px;font-weight:700}
+.bottom-nav a span{font-size:22px;display:block}
+.bottom-nav a.active{color:#38bdf8}
+@media(min-width:901px){.bottom-nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">🎓 Minanou <b>Academy</b><small>Apprends à ton rythme</small></div><a href="index.html">🏠 Accueil</a></header>
+
+<div class="box" id="boxAuth">
+<h2>👤 Mon Compte</h2>
+<p>Connecte-toi pour sauvegarder ta progression, tes favoris et tes quiz.</p>
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="switchMode('login')">Connexion</button>
+<button id="tabRegister" onclick="switchMode('register')">Inscription</button>
+</div>
+
+<div id="registerFields" style="display:none">
+<label>Nom complet</label>
+<input id="name" placeholder="Ex : Saliou Ba">
+</div>
+
+<label>Adresse email</label>
+<input id="email" type="email" placeholder="Ex : saliouba981@gmail.com" value="saliouba981@gmail.com">
+
+<label>Mot de passe</label>
+<input id="password" type="password" placeholder="Ton mot de passe">
+
+<div class="msg" id="msg"></div>
+<button class="btn" id="btnSubmit" onclick="submitAuth()">Se connecter →</button>
+<div class="divider">— ou —</div>
+<button class="btn2" onclick="window.location.href='index.html'">Continuer sans compte</button>
+</div>
+
+<div class="box" id="boxCompte" style="display:none">
+<h2>👋 Bienvenue <span id="nomCompte"></span></h2>
+<p>Tu es connecté. Ta progression est sauvegardée.</p>
+<div class="compte">
+<b>📧 Email :</b> <span id="emailCompte"></span><br>
+<b>📚 Modules terminés :</b> <span id="modCompte">0</span><br>
+<b>📝 Quiz faits :</b> <span id="quizCompte">0</span>
+</div>
+<button class="btn" onclick="window.location.href='dashboard.html'">📊 Voir mon Dashboard</button>
+<button class="btn" onclick="window.location.href='catalogue.html'" style="margin-top:8px;background:#6366f1">📚 Aller au Catalogue</button>
+<button class="btn2" onclick="seDeconnecter()">🚪 Se déconnecter</button>
+</div>
+
+<nav class="bottom-nav">
+<a href="index.html"><span>🏠</span>Accueil</a>
+<a href="catalogue.html"><span>📚</span>Catalogue</a>
+<a href="dashboard.html"><span>📊</span>Dashboard</a>
+<a href="auth.html" class="active"><span>👤</span>Compte</a>
+</nav>
+
+<script>
+const API = "http://https://minanou-academy-backend.onrender.com";
+let mode = "login";
+
+function switchMode(m){
+  mode = m;
+  document.getElementById("tabLogin").classList.toggle("active", m==="login");
+  document.getElementById("tabRegister").classList.toggle("active", m==="register");
+  document.getElementById("registerFields").style.display = m==="register" ? "block" : "none";
+  document.getElementById("btnSubmit").innerText = m==="login" ? "Se connecter →" : "Créer mon compte →";
+  document.getElementById("msg").innerText = "";
+}
+
+async function submitAuth(){
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
+  let name = document.getElementById("name")?.value.trim();
+  let msg = document.getElementById("msg");
+
+  if(!email || !password){ msg.innerText="⚠️ Email + mot de passe obligatoires"; return; }
+  if(mode==="register" && !name){ msg.innerText="⚠️ Mets ton nom complet"; return; }
+  if(mode==="register" && password.length<4){ msg.innerText="⚠️ Mot de passe trop court, 4 caractères minimum"; return; }
+
+  let url = mode==="login" ? API+"/api/auth/login" : API+"/api/auth/register";
+  let body = mode==="login" ? {email, password} : {name, email, password};
+
+  msg.innerText="⏳ Connexion...";
+  try{
+    let res = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    let data = await res.json();
+    if(!res.ok){ msg.innerText="❌ "+(data.message || "Erreur"); return; }
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user_nom", data.user.name);
+    localStorage.setItem("user_email", data.user.email);
+    if(data.user.id) localStorage.setItem("user_id", data.user.id);
+
+    msg.innerText = "✅ " + (mode==="login" ? "Bienvenue "+data.user.name : "Compte créé ! Bienvenue "+data.user.name);
+    setTimeout(()=>{ majCompte(); },600);
+  }catch(e){
+    msg.innerText="❌ Backend non joignable. Vérifie que ton serveur est lancé sur "+API;
+  }
+}
+
+function majCompte(){
+  let token = localStorage.getItem("token");
+  if(!token){
+    document.getElementById("boxAuth").style.display="block";
+    document.getElementById("boxCompte").style.display="none";
+    return;
+  }
+  document.getElementById("boxAuth").style.display="none";
+  document.getElementById("boxCompte").style.display="block";
+  document.getElementById("nomCompte").innerText = localStorage.getItem("user_nom") || "";
+  document.getElementById("emailCompte").innerText = localStorage.getItem("user_email") || "";
+  let done = 0; for(let k in localStorage){ if(k.startsWith("done_")) done++; }
+  document.getElementById("modCompte").innerText = done;
+}
+
+function seDeconnecter(){
+  localStorage.removeItem("token");
+  localStorage.removeItem("user_nom");
+  localStorage.removeItem("user_email");
+  localStorage.removeItem("user_id");
+  document.getElementById("boxAuth").style.display="block";
+  document.getElementById("boxCompte").style.display="none";
+  switchMode("login");
+  document.getElementById("msg").innerText="🚪 Déconnecté";
+}
+
+majCompte();
+</script>
+</body>
+</html>
