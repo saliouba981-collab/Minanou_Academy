@@ -29,7 +29,7 @@ router.get('/:id', async (req, res) => {
 router.get('/:id/chapters', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT * FROM chapters WHERE course_id = ? ORDER BY order_index ASC',
+      'SELECT * FROM chapters WHERE course_id = ? ORDER BY id ASC',
       [req.params.id]
     );
     res.json(rows);
