@@ -5,50 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mon Compte - Minanou Academy</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#f5f5f5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
-.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
-#menu { display:flex; gap:20px; }
-#menu a { color:white; text-decoration:none; }
-.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
-.bottom-nav { display:none !important; }
-.wrap { padding:20px; max-width:400px; margin:30px auto; }
-.box { background:white; padding:25px; border-radius:10px; }
-.box input { width:100%; padding:12px; margin-top:10px; border:1px solid #ddd; border-radius:8px; }
-.box button { width:100%; padding:12px; margin-top:15px; background:#e94560; color:white; border:none; border-radius:8px; cursor:pointer; }
-@media (max-width:768px){
-.hamburger{display:block;}
-#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
-#menu.open{display:flex;}
-.wrap{margin:15px; max-width:100%;}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f5f5f5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
+.logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+#menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
+.bottom-nav{display:none!important}
+.wrap{padding:20px;max-width:400px;margin:30px auto}
+.box{background:white;padding:25px;border-radius:10px}
+.box input{width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;border-radius:8px}
+.box button{width:100%;padding:12px;margin-top:15px;background:#e94560;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px}
+.box .link{width:100%;text-align:center;margin-top:10px;background:none;color:#1a1a2e;font-size:14px}
+#msg{margin-top:10px;text-align:center;font-weight:bold}
+.tabs{display:flex;gap:10px;margin-bottom:10px}
+.tabs button{flex:1;background:#eee;color:#222}
+.tabs button.active{background:#1a1a2e;color:white}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.wrap{margin:15px;max-width:100%}}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html" class="logo">Minanou Academy</a>
-<nav id="menu">
-<a href="index.html">Accueil</a>
-<a href="catalogue.html">Catalogue</a>
-<a href="cours.html">Cours</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="quiz.html">Quiz</a>
-<a href="pdf.html">PDF</a>
-<a href="auth.html">Mon Compte</a>
-</nav>
-<button class="hamburger" onclick="toggleMenu()">☰</button>
-</header>
+<header><a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button></header>
+
 <div class="wrap">
 <div class="box">
-<h2>Connexion</h2>
-<input type="email" placeholder="Email">
-<input type="password" placeholder="Mot de passe">
-<button>Se connecter</button>
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="showTab('login')">Connexion</button>
+<button id="tabSignup" onclick="showTab('signup')">Inscription</button>
+</div>
+
+<!-- CONNEXION -->
+<div id="loginForm">
+<h2 style="text-align:center">Connexion</h2>
+<input id="loginEmail" type="email" placeholder="Email" value="">
+<input id="loginPass" type="password" placeholder="Mot de passe">
+<button onclick="login()">Se connecter</button>
+<p id="msg"></p>
+</div>
+
+<!-- INSCRIPTION -->
+<div id="signupForm" style="display:none">
+<h2 style="text-align:center">Inscription</h2>
+<input id="signName" type="text" placeholder="Nom complet">
+<input id="signEmail" type="email" placeholder="Email">
+<input id="signPass" type="password" placeholder="Mot de passe (min 4)">
+<button onclick="signup()">Créer mon compte</button>
+<p id="msg2"></p>
+</div>
+
+<button class="link" onclick="logout()">Se déconnecter</button>
+<p style="text-align:center;font-size:13px;margin-top:10px" id="status"></p>
 </div>
 </div>
+
 <script>
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+
+function showTab(t){
+  document.getElementById('loginForm').style.display = t==='login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = t==='signup' ? 'block' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabSignup').classList.toggle('active', t==='signup');
+}
+
+// Au chargement : si déjà connecté, on l'affiche
+let user = JSON.parse(localStorage.getItem('minanou_user') || 'null');
+if(user){
+  document.getElementById('status').innerText = "Connecté : " + user.email;
+  document.getElementById('loginEmail').value = user.email;
+}
+
+function signup(){
+  let name=document.getElementById('signName').value.trim();
+  let email=document.getElementById('signEmail').value.trim();
+  let pass=document.getElementById('signPass').value;
+  let msg=document.getElementById('msg2');
+  if(!name || !email || pass.length<4){msg.style.color='red';msg.innerText="❌ Remplis nom, email et mot de passe (min 4)";return;}
+  // On sauvegarde le compte
+  localStorage.setItem('minanou_user', JSON.stringify({name:name,email:email,pass:pass}));
+  localStorage.setItem('minanou_logged','1');
+  msg.style.color='green';msg.innerText="✅ Compte créé ! Tu es connecté.";
+  setTimeout(()=>{window.location.href='dashboard.html';},1000);
+}
+
+function login(){
+  let email=document.getElementById('loginEmail').value.trim();
+  let pass=document.getElementById('loginPass').value;
+  let msg=document.getElementById('msg');
+  if(!email || !pass){msg.style.color='red';msg.innerText="❌ Mets email + mot de passe";return;}
+  let saved=JSON.parse(localStorage.getItem('minanou_user') || 'null');
+  // Si pas encore de compte, on crée le compte direct avec cet email (mode démo simple)
+  if(!saved){
+    localStorage.setItem('minanou_user', JSON.stringify({name:email.split('@')[0],email:email,pass:pass}));
+    localStorage.setItem('minanou_logged','1');
+    msg.style.color='green';msg.innerText="✅ Bienvenue ! Redirection...";
+    setTimeout(()=>{window.location.href='dashboard.html';},800);
+    return;
+  }
+  if(saved.email===email && saved.pass===pass){
+    localStorage.setItem('minanou_logged','1');
+    msg.style.color='green';msg.innerText="✅ Connexion réussie !";
+    setTimeout(()=>{window.location.href='dashboard.html';},800);
+  } else {
+    msg.style.color='red';msg.innerText="❌ Email ou mot de passe incorrect";
+  }
+}
+
+function logout(){
+  localStorage.removeItem('minanou_logged');
+  document.getElementById('status').innerText="Déconnecté";
+  alert("Déconnecté");
+}
 </script>
 </body>
 </html>

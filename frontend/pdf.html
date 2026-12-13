@@ -1,51 +1,76 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PDF - Minanou Academy</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#f5f5f5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
-.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
-#menu { display:flex; gap:20px; }
-#menu a { color:white; text-decoration:none; }
-.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
-.bottom-nav { display:none !important; }
-.wrap { padding:20px; }
-.card { background:white; padding:20px; border-radius:10px; margin-top:15px; display:flex; justify-content:space-between; align-items:center; }
-.card a { background:#e94560; color:white; padding:10px 15px; border-radius:8px; text-decoration:none; }
-@media (max-width:768px){
-.hamburger{display:block;}
-#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
-#menu.open{display:flex;}
-.card{flex-direction:column; gap:10px; align-items:flex-start;}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f5f5f5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
+.logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+#menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
+.wrap{padding:20px}.card{background:white;padding:20px;border-radius:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.card a{background:#e94560;color:white;padding:10px 15px;border-radius:8px;text-decoration:none}
+h3{margin-top:20px}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.card{flex-direction:column;gap:10px;align-items:flex-start}}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html" class="logo">Minanou Academy</a>
-<nav id="menu">
-<a href="index.html">Accueil</a>
-<a href="catalogue.html">Catalogue</a>
-<a href="cours.html">Cours</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="quiz.html">Quiz</a>
-<a href="pdf.html">PDF</a>
-<a href="auth.html">Mon Compte</a>
-</nav>
-<button class="hamburger" onclick="toggleMenu()">☰</button>
-</header>
-<div class="wrap">
-<h1>Mes PDF</h1>
-<div class="card"><span>📄 Cours HTML - PDF</span><a href="#">Télécharger</a></div>
-<div class="card"><span>📄 Cours CSS - PDF</span><a href="#">Télécharger</a></div>
-<div class="card"><span>📄 Cours JavaScript - PDF</span><a href="#">Télécharger</a></div>
+<header><a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button></header>
+
+<div class="wrap"><h1>Mes PDF</h1>
+
+<h3>HTML 5</h3>
+<div class="card"><span>📄 Seq1 - HTML5</span><a href="PDF/html%205/Seq1_HTML5.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq2 - HTML5</span><a href="PDF/html%205/Seq2_HTML5.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq3 - HTML5</span><a href="PDF/html%205/Seq3_HTML5.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq4 - HTML5</span><a href="PDF/html%205/Seq4_HTML5.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>CSS 3</h3>
+<div class="card"><span>📄 Seq1 - CSS3</span><a href="PDF/css%203/Seq1_CSS3.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq2 - CSS3</span><a href="PDF/css%203/Seq2_CSS3.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>JavaScript</h3>
+<div class="card"><span>📄 Chap1 - JS</span><a href="PDF/javascript/Chap1_JS.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chap2 - JS</span><a href="PDF/javascript/Chap2_JS.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chap3 - JS</span><a href="PDF/javascript/Chap3_JS.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chap4 - JS</span><a href="PDF/javascript/Chap4_JS.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chap5 - JS</span><a href="PDF/javascript/Chap5_JS.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>Algorithme</h3>
+<div class="card"><span>📄 Seq1 - Enregistrements</span><a href="PDF/algorithme/Seq1_Enregistrements.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq2 - Tableaux</span><a href="PDF/algorithme/Seq2_Tableaux.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq3 - Pointeurs Listes</span><a href="PDF/algorithme/Seq3_Pointeurs_Listes.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Seq3 - Pointeurs Listes Diapos</span><a href="PDF/algorithme/Seq3_Pointeurs_Listes_Diapos.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>Framework JS - Côté Serveur</h3>
+<div class="card"><span>📄 Chapitre 1</span><a href="PDF/fromworkjs-cot%C3%A9-serveur/Chapitre%201%20(1).pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chapitre 2</span><a href="PDF/fromworkjs-cot%C3%A9-serveur/Chapitre%202.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chapitre 3</span><a href="PDF/fromworkjs-cot%C3%A9-serveur/Chapitre%203.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chapitre 4</span><a href="PDF/fromworkjs-cot%C3%A9-serveur/Chapitre%204.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>Langage C</h3>
+<div class="card"><span>📄 LANGAGE C - Complet</span><a href="PDF/langageC/LANGAGE%20C.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Chapitre 3 - Langage C</span><a href="PDF/langageC/Chapitre%203%20Langage%20C.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Les Tableaux</span><a href="PDF/langageC/Les%20Tableaux.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>PHP</h3>
+<div class="card"><span>📄 SEQ 01 - PHP DE BASE</span><a href="PDF/php/SEQ%2001%20-%20LANGAGE%20PHP%20DE%20BASE.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 SEQ 02 - PHP DE BASE</span><a href="PDF/php/SEQ%2002%20-%20LANGAGE%20PHP%20DE%20BASE.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>Python</h3>
+<div class="card"><span>📄 Apprendre Python 3</span><a href="PDF/python/apprendre_python3_5.pdf" target="_blank">Ouvrir</a></div>
+
+<h3>SQL / SGBD</h3>
+<div class="card"><span>📄 Sequence 2 - SGBD</span><a href="PDF/sql/sequence2-SGBD.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Sequence 11 - SGBD</span><a href="PDF/sql/sequence11-SGBD.pdf" target="_blank">Ouvrir</a></div>
+<div class="card"><span>📄 Sequence 33 - DML</span><a href="PDF/sql/sequence33-DML.pdf" target="_blank">Ouvrir</a></div>
+
 </div>
 <script>
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
 </script>
 </body>
 </html>

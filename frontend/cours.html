@@ -5,61 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cours - Minanou Academy</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#f5f5f5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
-.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
-#menu { display:flex; gap:20px; }
-#menu a { color:white; text-decoration:none; }
-.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
-.bottom-nav { display:none !important; }
-.container { display:flex; gap:20px; padding:20px; }
-.sidebar { width:280px; background:white; padding:15px; border-radius:10px; height:fit-content; }
-.sidebar a { display:block; padding:10px; color:#222; text-decoration:none; border-bottom:1px solid #eee; }
-.content { flex:1; background:white; padding:25px; border-radius:10px; }
-@media (max-width:768px){
-.hamburger{display:block;}
-#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
-#menu.open{display:flex;}
-.container{flex-direction:column;}
-.sidebar{width:100%; max-height:220px; overflow-y:auto;}
-.content{width:100%; padding:15px;}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
+.logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+#menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
+.bottom-nav{display:none!important}
+.container{display:flex;gap:20px;padding:20px}
+.sidebar{width:280px;background:white;padding:15px;border-radius:10px;height:fit-content}
+.sidebar a{display:block;padding:10px;color:#222;text-decoration:none;border-bottom:1px solid #eee;cursor:pointer}
+.sidebar a.active{background:#e94560;color:white;border-radius:6px}
+.content{flex:1;background:white;padding:25px;border-radius:10px;min-width:0}
+.video-box{position:relative;width:100%;padding-bottom:56.25%;margin:15px 0;background:#000;border-radius:10px;overflow:hidden}
+.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;display:inline-block;text-align:center}
+.btn-pdf{background:#1a1a2e;color:white}.btn-quiz{background:#e94560;color:white}.btn-view{background:#28a745;color:white}
+pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top:10px}
+#pdfViewer{display:none;margin-top:15px;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+#pdfViewer iframe{width:100%;height:500px;border:0}
+#pdfViewer .topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#1a1a2e;color:white;font-size:14px}
+#pdfViewer .topbar button{background:#e94560;color:white;border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.container{flex-direction:column}.sidebar{width:100%;max-height:220px;overflow-y:auto}.content{width:100%;padding:15px}#pdfViewer iframe{height:400px}}
 </style>
 </head>
 <body>
 <header>
 <a href="index.html" class="logo">Minanou Academy</a>
-<nav id="menu">
-<a href="index.html">Accueil</a>
-<a href="catalogue.html">Catalogue</a>
-<a href="cours.html">Cours</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="quiz.html">Quiz</a>
-<a href="pdf.html">PDF</a>
-<a href="auth.html">Mon Compte</a>
-</nav>
+<nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
 <button class="hamburger" onclick="toggleMenu()">☰</button>
 </header>
 <div class="container">
-<div class="sidebar">
-<h3>Chapitres</h3>
-<a href="#">HTML 1 - Introduction</a>
-<a href="#">HTML 2 - Balises</a>
-<a href="#">HTML 3 - Liens et Images</a>
-<a href="#">CSS 1 - Introduction</a>
-<a href="#">CSS 2 - Couleurs</a>
-<a href="#">JS 1 - Variables</a>
+<div class="sidebar"><h3>Chapitres</h3>
+<a onclick="showCourse('html1',this)" class="active">HTML 1 - Introduction</a>
+<a onclick="showCourse('html2',this)">HTML 2 - Balises</a>
+<a onclick="showCourse('html3',this)">HTML 3 - Liens et Images</a>
+<a onclick="showCourse('css1',this)">CSS 1 - Introduction</a>
+<a onclick="showCourse('css2',this)">CSS 2 - Couleurs</a>
+<a onclick="showCourse('js1',this)">JS 1 - Variables</a>
 </div>
 <div class="content">
-<h1>HTML 1 - Introduction</h1><br>
-<p>Bienvenue dans le cours HTML. Ici tu vas apprendre à créer ta première page web.</p><br>
-<p><b>Exemple :</b></p><br>
-<pre>&lt;h1&gt;Bonjour&lt;/h1&gt;</pre>
+<h1 id="titre">HTML 1 - Introduction</h1>
+<p id="texte">Bienvenue dans le cours HTML.</p>
+<div class="video-box"><iframe id="video" src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe></div>
+<p><b>Exemple :</b></p><pre id="code">&lt;h1&gt;Bonjour&lt;/h1&gt;</pre>
+<div class="btns">
+<!-- CORRIGE : plus de target=_blank, ca reste dans la page mobile -->
+<button class="btn btn-view" onclick="viewPDF()">👁️ Voir le PDF ici</button>
+<a id="pdfLink" href="PDF/html%205/Seq1_HTML5.pdf" download class="btn btn-pdf">⬇️ Télécharger PDF</a>
+<a href="quiz.html" class="btn btn-quiz">📝 Faire le Quiz</a>
 </div>
+<!-- Lecteur PDF INTEGRE - reste en mode portable -->
+<div id="pdfViewer">
+<div class="topbar"><span id="pdfTitle">PDF - HTML 1</span><button onclick="closePDF()">✕ Fermer</button></div>
+<iframe id="pdfFrame" src=""></iframe>
 </div>
+</div></div>
 <script>
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+let currentKey='html1';
+const cours={
+html1:{titre:"HTML 1 - Introduction",texte:"HTML sert à structurer ta page web.",code:"<h1>Bonjour</h1>\n<p>Ma première page</p>",youtube:"VIDEO_ID_1"},
+html2:{titre:"HTML 2 - Balises",texte:"Les balises h1, p, div, span organisent le contenu.",code:"<div>\n  <h2>Titre</h2>\n  <p>Paragraphe</p>\n</div>",youtube:"VIDEO_ID_2"},
+html3:{titre:"HTML 3 - Liens et Images",texte:"Avec <a> tu fais des liens, avec <img> des images.",code:"<a href='https://google.com'>Google</a>\n<img src='photo.jpg'>",youtube:"VIDEO_ID_3"},
+css1:{titre:"CSS 1 - Introduction",texte:"CSS sert à mettre en forme : couleurs, tailles.",code:"h1 { color: red; font-size: 30px; }",youtube:"VIDEO_ID_4"},
+css2:{titre:"CSS 2 - Couleurs",texte:"color, background, rgb(), #hex.",code:"p { color: #e94560; background: #f5f5f5; }",youtube:"VIDEO_ID_5"},
+js1:{titre:"JS 1 - Variables",texte:"JavaScript rend la page interactive.",code:"let nom = 'Saliou';\nconsole.log(nom);",youtube:"VIDEO_ID_6"}
+};
+const pdfFiles={
+html1:"PDF/html%205/Seq1_HTML5.pdf",
+html2:"PDF/html%205/Seq2_HTML5.pdf",
+html3:"PDF/html%205/Seq3_HTML5.pdf",
+css1:"PDF/css%203/Seq1_CSS3.pdf",
+css2:"PDF/css%203/Seq2_CSS3.pdf",
+js1:"PDF/javascript/Chap1_JS.pdf"
+};
+function showCourse(key,el){
+currentKey=key;
+document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));el.classList.add('active');
+const c=cours[key];
+document.getElementById('titre').innerText=c.titre;
+document.getElementById('texte').innerText=c.texte;
+document.getElementById('code').innerText=c.code;
+document.getElementById('video').src="https://www.youtube.com/embed/"+c.youtube;
+document.getElementById('pdfLink').href=pdfFiles[key];
+closePDF();
+}
+// NOUVEAU : ouvre le PDF DANS la page, pas dans un nouvel onglet PC
+function viewPDF(){
+  document.getElementById('pdfFrame').src = pdfFiles[currentKey];
+  document.getElementById('pdfTitle').innerText = "PDF - " + cours[currentKey].titre;
+  document.getElementById('pdfViewer').style.display = 'block';
+  document.getElementById('pdfViewer').scrollIntoView({behavior:'smooth'});
+}
+function closePDF(){
+  document.getElementById('pdfViewer').style.display = 'none';
+  document.getElementById('pdfFrame').src = "";
+}
 </script>
 </body>
 </html>

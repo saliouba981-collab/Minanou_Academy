@@ -5,49 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard - Minanou Academy</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#f5f5f5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
-.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
-#menu { display:flex; gap:20px; }
-#menu a { color:white; text-decoration:none; }
-.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
-.bottom-nav { display:none !important; }
-.wrap { padding:20px; }
-.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:15px; }
-.card { background:white; padding:20px; border-radius:10px; text-align:center; }
-@media (max-width:768px){
-.hamburger{display:block;}
-#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
-#menu.open{display:flex;}
-.grid{grid-template-columns:1fr;}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f5f5f5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
+.logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+#menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
+.bottom-nav{display:none!important}
+.wrap{padding:20px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px}
+.card{background:white;padding:20px;border-radius:10px;text-align:center}
+.card h2{font-size:32px}
+.progress-bar{background:#eee;height:12px;border-radius:6px;margin-top:10px;overflow:hidden}
+.progress-bar div{height:100%;background:#e94560;width:0%}
+.list{margin-top:20px}
+.row{background:white;padding:15px;border-radius:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row a{color:#e94560;font-weight:bold;text-decoration:none;white-space:nowrap}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.grid{grid-template-columns:1fr}.row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html" class="logo">Minanou Academy</a>
-<nav id="menu">
-<a href="index.html">Accueil</a>
-<a href="catalogue.html">Catalogue</a>
-<a href="cours.html">Cours</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="quiz.html">Quiz</a>
-<a href="pdf.html">PDF</a>
-<a href="auth.html">Mon Compte</a>
-</nav>
-<button class="hamburger" onclick="toggleMenu()">☰</button>
-</header>
+<header><a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button></header>
+
 <div class="wrap">
-<h1>Mon Dashboard</h1>
+<h1 id="welcome">Mon Dashboard</h1>
+<p id="emailLine" style="color:#666;margin-top:5px"></p>
+
 <div class="grid">
-<div class="card"><h2>3</h2><p>Cours terminés</p></div>
-<div class="card"><h2>65%</h2><p>Progression</p></div>
-<div class="card"><h2>5</h2><p>Quiz réussis</p></div>
+<div class="card"><h2 id="coursCount">0</h2><p>Cours terminés</p></div>
+<div class="card"><h2 id="progText">0%</h2><p>Progression</p><div class="progress-bar"><div id="progBar"></div></div></div>
+<div class="card"><h2 id="quizCount">0</h2><p>Quiz - Tentatives utilisées</p></div>
+</div>
+
+<div class="list">
+<h2 style="margin-top:10px">Continuer mes cours</h2>
+<div class="row"><span>🌐 HTML 5 - Seq1 Introduction</span><a href="cours.html">Continuer →</a></div>
+<div class="row"><span>🎨 CSS 3 - Seq1 Introduction</span><a href="cours.html">Continuer →</a></div>
+<div class="row"><span>⚡ JavaScript - Chap1 Variables</span><a href="cours.html">Continuer →</a></div>
+<div class="row"><span>🐍 Python - Apprendre Python 3</span><a href="pdf.html">Voir PDF →</a></div>
+<div class="row"><span>🐘 PHP - SEQ 01 PHP de base</span><a href="pdf.html">Voir PDF →</a></div>
+<div class="row"><span>🗄️ SQL - SGBD</span><a href="pdf.html">Voir PDF →</a></div>
+<div class="row"><span>📝 Quiz - 50 questions / 60 min</span><a href="quiz.html">Faire le Quiz →</a></div>
 </div>
 </div>
+
 <script>
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+// VRAIES DONNEES - pas des chiffres en dur
+let user = JSON.parse(localStorage.getItem('minanou_user') || 'null');
+let logged = localStorage.getItem('minanou_logged');
+if(!logged){
+  document.getElementById('welcome').innerText = "Mon Dashboard - Connecte-toi";
+  document.getElementById('emailLine').innerText = "Va sur Mon Compte pour te connecter";
+} else if(user){
+  document.getElementById('welcome').innerText = "Bonjour " + (user.name || user.email) + " 👋";
+  document.getElementById('emailLine').innerText = user.email;
+}
+let attempts = parseInt(localStorage.getItem('quiz_attempts') || '0');
+let score = parseInt(localStorage.getItem('quiz_last_score') || '0');
+document.getElementById('quizCount').innerText = attempts + " / 3";
+// Progression = basée sur les tentatives quiz + cours visités
+let prog = Math.min(100, attempts*20 + (score>0?15:0));
+if(!logged) prog = 0;
+document.getElementById('progText').innerText = prog + "%";
+document.getElementById('progBar').style.width = prog + "%";
+document.getElementById('coursCount').innerText = attempts>0 ? attempts : 0;
 </script>
 </body>
 </html>

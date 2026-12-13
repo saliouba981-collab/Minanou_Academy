@@ -5,49 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quiz - Minanou Academy</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#f5f5f5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
-.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
-#menu { display:flex; gap:20px; }
-#menu a { color:white; text-decoration:none; }
-.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
-.bottom-nav { display:none !important; }
-.wrap { padding:20px; max-width:600px; margin:auto; }
-.box { background:white; padding:20px; border-radius:10px; margin-top:15px; }
-.box button { display:block; width:100%; padding:12px; margin-top:10px; border:1px solid #ddd; background:#f9f9f9; border-radius:8px; cursor:pointer; text-align:left; }
-@media (max-width:768px){
-.hamburger{display:block;}
-#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
-#menu.open{display:flex;}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f5f5f5}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
+.logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
+#menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
+.hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
+.bottom-nav{display:none!important}
+.wrap{padding:20px;max-width:700px;margin:auto}
+.top{display:flex;justify-content:space-between;gap:10px;background:white;padding:15px;border-radius:10px;font-weight:bold;flex-wrap:wrap}
+.box{background:white;padding:20px;border-radius:10px;margin-top:15px}
+.box button{display:block;width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;background:#f9f9f9;border-radius:8px;cursor:pointer;text-align:left;font-size:15px}
+.box button.correct{background:#d4edda;border-color:#28a745}
+.box button.wrong{background:#f8d7da;border-color:#dc3545}
+#nextBtn,#startBtn{width:100%;padding:14px;margin-top:15px;background:#e94560;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html" class="logo">Minanou Academy</a>
-<nav id="menu">
-<a href="index.html">Accueil</a>
-<a href="catalogue.html">Catalogue</a>
-<a href="cours.html">Cours</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="quiz.html">Quiz</a>
-<a href="pdf.html">PDF</a>
-<a href="auth.html">Mon Compte</a>
-</nav>
-<button class="hamburger" onclick="toggleMenu()">☰</button>
-</header>
+<header><a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button></header>
+
 <div class="wrap">
-<h1>Quiz HTML</h1>
-<div class="box">
-<p><b>1. Que veut dire HTML ?</b></p>
-<button>Hyper Text Markup Language</button>
-<button>High Text Machine Language</button>
-<button>Hyperlink Text Mode</button>
+<div class="top"><span id="timer">Temps : 60:00</span><span id="tent">Tentative 1 / 3</span><span id="prog">Question 1 / 50</span></div>
+<div id="quizBox" class="box">
+<h2>Quiz - 50 Questions - 60 Minutes</h2>
+<p>HTML, CSS, JavaScript. Tu as 3 tentatives au total.</p>
+<button id="startBtn" onclick="startQuiz()">▶ Commencer le Quiz</button>
+<p id="msg" style="margin-top:10px;color:red"></p>
+<button onclick="resetAttempts()" style="background:#eee;font-size:13px">Reset tentatives (pour tester)</button>
 </div>
 </div>
+
 <script>
-function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+
+// CORRIGE : &lt; et &gt; au lieu de < et > pour que ca s'affiche
+const base=[
+{q:"Que veut dire HTML ?",o:["Hyper Text Markup Language","High Text Machine Language","Hyperlink Text Mode"],a:0},
+{q:"Quelle balise pour un titre principal ?",o:["&lt;h1&gt;","&lt;title&gt;","&lt;head&gt;"],a:0},
+{q:"Quelle balise pour un paragraphe ?",o:["&lt;p&gt;","&lt;para&gt;","&lt;pg&gt;"],a:0},
+{q:"Quelle balise pour un lien ?",o:["&lt;a&gt;","&lt;link&gt;","&lt;href&gt;"],a:0},
+{q:"Quelle balise pour une image ?",o:["&lt;img&gt;","&lt;pic&gt;","&lt;image&gt;"],a:0},
+{q:"Quelle balise pour une liste ?",o:["&lt;ul&gt;","&lt;list&gt;","&lt;ol&gt;"],a:0},
+{q:"Quelle balise pour un tableau ?",o:["&lt;table&gt;","&lt;tab&gt;","&lt;grid&gt;"],a:0},
+{q:"Quelle balise pour un formulaire ?",o:["&lt;form&gt;","&lt;input&gt;","&lt;field&gt;"],a:0},
+{q:"Quelle balise pour un bouton ?",o:["&lt;button&gt;","&lt;btn&gt;","&lt;click&gt;"],a:0},
+{q:"Quelle balise pour un titre de niveau 2 ?",o:["&lt;h2&gt;","&lt;h1&gt;","&lt;header&gt;"],a:0},
+{q:"Que veut dire CSS ?",o:["Cascading Style Sheets","Computer Style System","Creative Style Sheets"],a:0},
+{q:"Quelle propriete pour la couleur du texte ?",o:["color","text-color","font-color"],a:0},
+{q:"Quelle propriete pour le fond ?",o:["background","bg","back"],a:0},
+{q:"Quelle propriete pour la taille du texte ?",o:["font-size","text-size","size"],a:0},
+{q:"Quelle propriete pour la marge exterieure ?",o:["margin","padding","border"],a:0},
+{q:"Quelle propriete pour la marge interieure ?",o:["padding","margin","spacing"],a:0},
+{q:"Comment on ecrit un commentaire en CSS ?",o:["/* commentaire */","// commentaire","# commentaire"],a:0},
+{q:"Quelle valeur pour centrer avec flex ?",o:["center","middle","align"],a:0},
+{q:"En JS, comment declarer une variable ?",o:["let","varr","define"],a:0},
+{q:"Quelle fonction affiche dans la console ?",o:["console.log","print()","echo()"],a:0}
+];
+
+let questions=[];
+for(let i=0;i<50;i++){
+  let b=base[i%base.length];
+  questions.push({q:(i+1)+". "+b.q,o:b.o,a:b.a});
+}
+
+let idx=0,score=0,timeLeft=3600,timerInt=null,answered=false;
+let attempts=parseInt(localStorage.getItem('quiz_attempts')||'0');
+document.getElementById('tent').innerText="Tentative "+(attempts+1)+" / 3";
+if(attempts>=3){
+  document.getElementById('msg').innerText="❌ Tu as deja utilise tes 3 tentatives.";
+  document.getElementById('startBtn').style.display='none';
+}
+
+function resetAttempts(){
+  localStorage.removeItem('quiz_attempts');
+  location.reload();
+}
+
+function startQuiz(){
+  if(attempts>=3) return;
+  attempts++;
+  localStorage.setItem('quiz_attempts',attempts);
+  document.getElementById('tent').innerText="Tentative "+attempts+" / 3";
+  idx=0;score=0;timeLeft=3600;
+  showQ();
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    let m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timer').innerText="Temps : "+m+":"+(s<10?'0':'')+s;
+    if(timeLeft<=0) finishQuiz();
+  },1000);
+}
+
+function showQ(){
+  answered=false;
+  let qq=questions[idx];
+  document.getElementById('prog').innerText="Question "+(idx+1)+" / 50";
+  let html="<p><b>"+qq.q+"</b></p>";
+  qq.o.forEach((opt,i)=>{
+    html+="<button onclick='check("+i+",this)'>"+opt+"</button>";
+  });
+  html+="<button id='nextBtn' onclick='nextQ()' style='display:none'>Suivant →</button>";
+  document.getElementById('quizBox').innerHTML=html;
+}
+
+function check(i,btn){
+  if(answered) return;
+  answered=true;
+  let qq=questions[idx];
+  let btns=document.querySelectorAll('#quizBox button');
+  if(i===qq.a){btn.classList.add('correct');score++;}
+  else{btn.classList.add('wrong');btns[qq.a].classList.add('correct');}
+  document.getElementById('nextBtn').style.display='block';
+}
+
+function nextQ(){
+  idx++;
+  if(idx>=50) finishQuiz();
+  else showQ();
+}
+
+function finishQuiz(){
+  clearInterval(timerInt);
+  document.getElementById('quizBox').innerHTML="<h2>🎉 Termine !</h2><p>Score : "+score+" / 50</p><p>Tentatives utilisees : "+attempts+" / 3</p><p>"+(score>=25?"✅ Reussi !":"❌ Revise et reessaie")+"</p><button id='startBtn' onclick='location.reload()'>Recommencer</button>";
+}
 </script>
 </body>
 </html>
