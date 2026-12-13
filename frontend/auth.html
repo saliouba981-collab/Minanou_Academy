@@ -30,10 +30,34 @@ input::placeholder{color:#64748b}
 .bottom-nav a span{font-size:22px;display:block}
 .bottom-nav a.active{color:#38bdf8}
 @media(min-width:901px){.bottom-nav{display:none}}
+.hamburger { display: none; font-size: 26px; background: none; border: none; color: white; cursor: pointer; }
+header { position: sticky; top: 0; z-index: 1000; }
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+  #menu {
+    display: none;
+    position: absolute;
+    top: 58px; left: 0; right: 0;
+    background: #1a1a2e;
+    flex-direction: column;
+    padding: 15px 20px; gap: 15px;
+  }
+  #menu.open { display: flex; }
+}
 </style>
 </head>
 <body>
-<header><div class="logo">🎓 Minanou <b>Academy</b><small>Apprends à ton rythme</small></div><a href="index.html">🏠 Accueil</a></header>
+<header>
+  <a href="index.html" class="logo">🎓 Minanou <b>Academy</b></a>
+  <nav id="menu">
+    <a href="index.html">Accueil</a>
+    <a href="cours.html?id=1">HTML</a>
+    <a href="cours.html?id=2">CSS</a>
+    <a href="cours.html?id=3">JavaScript</a>
+    <a href="auth.html">Mon Compte</a>
+  </nav>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</header>
 
 <div class="box" id="boxAuth">
 <h2>👤 Mon Compte</h2>
