@@ -3,159 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Dashboard - Minanou Academy</title>
+<title>Dashboard - Minanou Academy</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#f8f7ff;color:#1a1a2e}
-  header{background:#fff;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
-  .logo{font-size:22px;font-weight:900;color:#6a4cff;text-decoration:none}
-  .logo span{color:#ff9500}
-  header nav{display:flex;gap:20px;align-items:center}
-  header nav a{color:#555;text-decoration:none;font-weight:600;font-size:15px}
-  header nav a:hover{color:#6a4cff}
-  .btn-logout{background:#ff4757;color:#fff !important;padding:9px 18px;border-radius:25px;font-weight:bold}
-  .hero{background:linear-gradient(135deg,#6a4cff 0%,#a855f7 50%,#ff6b9d 100%);color:#fff;padding:40px 40px;text-align:center}
-  .hero h1{font-size:30px;margin-bottom:6px}
-  .hero p{opacity:.9}
-  .container{max-width:1100px;margin:0 auto;padding:30px 20px 60px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:25px}
-  .stat{background:#fff;padding:22px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.06);text-align:center;border:1px solid #f0f0f0}
-  .stat .big{font-size:32px;font-weight:900;color:#6a4cff}
-  .stat .label{color:#777;font-size:14px;margin-top:4px}
-  .card-box{background:#fff;padding:25px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #f0f0f0;margin-bottom:20px}
-  .card-box h2{font-size:20px;margin-bottom:15px}
-  .progress-global{height:14px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
-  .progress-global div{height:100%;background:linear-gradient(90deg,#6a4cff,#ff6b9d);transition:.3s}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .cours-card{background:#fff;border:1px solid #f0f0f0;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:.2s}
-  .cours-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(106,76,255,.12)}
-  .cours-card img{width:60px;height:60px;object-fit:contain}
-  .cours-card .info{flex:1}
-  .cours-card h3{font-size:16px;margin-bottom:4px}
-  .cours-card small{color:#999}
-  .bar{height:8px;background:#eee;border-radius:10px;margin-top:8px;overflow:hidden}
-  .bar div{height:100%;background:#22c55e}
-  .badge-termine{background:#e6ffe6;color:#16a34a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
-  .badge-en-cours{background:#eef0ff;color:#6a4cff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
-  .btn{width:100%;padding:13px;border:none;border-radius:12px;color:#fff;font-weight:800;cursor:pointer;font-size:15px;margin-top:12px}
-  .btn-primary{background:#6a4cff}.btn-primary:hover{background:#5738e8}
-  .btn-secondary{background:#333}
-  .btn-danger{background:#ff4757}
-  footer{text-align:center;padding:25px;color:#999;font-size:14px;background:#fff;border-top:1px solid #eee}
-  @media(max-width:600px){header{padding:14px 18px}header nav a:not(.btn-logout){display:none}.hero{padding:30px 20px}}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#f5f5f5; }
+header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
+.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
+#menu { display:flex; gap:20px; }
+#menu a { color:white; text-decoration:none; }
+.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
+.bottom-nav { display:none !important; }
+.wrap { padding:20px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:15px; }
+.card { background:white; padding:20px; border-radius:10px; text-align:center; }
+@media (max-width:768px){
+.hamburger{display:block;}
+#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
+#menu.open{display:flex;}
+.grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
-<script>
-if(!localStorage.getItem('user')){window.location.href='auth.html';}
-</script>
 <header>
-  <a href="index.html" class="logo">📚 Minanou<span> Academy</span></a>
-  <nav>
-    <a href="index.html">Accueil</a>
-    <a href="catalogue.html">Catalogue</a>
-    <span id="headerNom" style="font-weight:800;color:#6a4cff"></span>
-    <a href="#" onclick="logout()" class="btn-logout">Déconnexion</a>
-  </nav>
+<a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu">
+<a href="index.html">Accueil</a>
+<a href="catalogue.html">Catalogue</a>
+<a href="cours.html">Cours</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="quiz.html">Quiz</a>
+<a href="pdf.html">PDF</a>
+<a href="auth.html">Mon Compte</a>
+</nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
 </header>
-<div class="hero">
-  <h1 id="bonjour">👋 Bonjour !</h1>
-  <p>Voici ta progression. Continue, tu es sur la bonne voie 🚀</p>
+<div class="wrap">
+<h1>Mon Dashboard</h1>
+<div class="grid">
+<div class="card"><h2>3</h2><p>Cours terminés</p></div>
+<div class="card"><h2>65%</h2><p>Progression</p></div>
+<div class="card"><h2>5</h2><p>Quiz réussis</p></div>
 </div>
-<div class="container">
-  <div class="stats">
-    <div class="stat"><div class="big" id="statCours">0</div><div class="label">Cours au total</div></div>
-    <div class="stat"><div class="big" id="statTermines">0</div><div class="label">✅ Cours terminés</div></div>
-    <div class="stat"><div class="big" id="statPourcent">0%</div><div class="label">📊 Progression globale</div></div>
-    <div class="stat"><div class="big" id="statRestants">0</div><div class="label">📚 Cours restants</div></div>
-  </div>
-
-  <div class="card-box">
-    <h2>📊 Ta progression globale</h2>
-    <p id="textGlobal" style="color:#777">Chargement...</p>
-    <div class="progress-global"><div id="barGlobal" style="width:0%"></div></div>
-    <button class="btn btn-primary" onclick="window.location.href='catalogue.html'">▶ Continuer à apprendre</button>
-  </div>
-
-  <div class="card-box">
-    <h2>📚 Mes cours</h2>
-    <div id="listeCours" class="grid"><p style="color:#888">Chargement...</p></div>
-  </div>
-
-  <div class="card-box" style="text-align:center">
-    <h2>⚙️ Mon compte</h2>
-    <p id="infoUser" style="color:#777;margin:8px 0"></p>
-    <button class="btn btn-secondary" onclick="window.location.href='catalogue.html'">Voir le catalogue</button>
-    <button class="btn btn-danger" onclick="logout()">Se déconnecter</button>
-  </div>
 </div>
-<footer>© 2026 Minanou Academy - Fait avec ❤️ à Dakar 🇸🇳</footer>
 <script>
-  const user = JSON.parse(localStorage.getItem('user')||'{}');
-  const nom = user.name || user.email?.split('@')[0] || 'Apprenant';
-  document.getElementById('bonjour').textContent = '👋 Bonjour ' + nom + ' !';
-  document.getElementById('headerNom').textContent = 'Salut ' + nom.split(' ')[0] + ' 👋';
-  document.getElementById('infoUser').textContent = (user.name||'') + ' • ' + (user.email||'');
-  function getIcone(c){
-    const t=(c.title+" "+(c.category||"")).toLowerCase();
-    const base="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
-    if(t.includes("html")) return base+"html5/html5-original.svg";
-    if(t.includes("css")) return base+"css3/css3-original.svg";
-    if(t.includes("python")) return base+"python/python-original.svg";
-    if(t.includes("javascript")||t.includes("js")) return base+"javascript/javascript-original.svg";
-    if(t.includes("php")) return base+"php/php-original.svg";
-    if(t.includes("sql")||t.includes("mysql")) return base+"mysql/mysql-original.svg";
-    if(t.includes("node")) return base+"nodejs/nodejs-original.svg";
-    if(t.includes("react")) return base+"react/react-original.svg";
-    if(t.includes("langage c")) return base+"c/c-original.svg";
-    if(t.includes("algo")) return base+"c/c-original.svg";
-    return base+"html5/html5-original.svg";
-  }
-  function getType(c){
-    const t=(c.title||'').toLowerCase();
-    if(t.includes('node'))return 'nodejs';
-    if(t.includes('python'))return 'python';
-    if(t.includes('php'))return 'php';
-    if(t.includes('sql')||t.includes('mysql'))return 'sql';
-    if(t.includes('javascript')||t.includes('js'))return 'javascript';
-    if(t.includes('algo'))return 'algorithme';
-    if(t.includes('langage c'))return 'langagec';
-    return 'html';
-  }
-  function logout(){localStorage.removeItem('user');localStorage.removeItem('token');window.location.href='auth.html';}
-  async function load(){
-    try{
-      const res = await fetch('https://minanou-academy-backend.onrender.com/api/courses');
-      const courses = await res.json();
-      const prog = JSON.parse(localStorage.getItem('progression')||'{}');
-      let termines = 0;
-      let totalScore = 0;
-      courses.forEach((c,i)=>{
-        const s = prog['cours_'+i] || 0;
-        totalScore += s;
-        if(s===100) termines++;
-      });
-      const global = courses.length ? Math.round(totalScore / courses.length) : 0;
-      document.getElementById('statCours').textContent = courses.length;
-      document.getElementById('statTermines').textContent = termines;
-      document.getElementById('statPourcent').textContent = global + '%';
-      document.getElementById('statRestants').textContent = courses.length - termines;
-      document.getElementById('textGlobal').textContent = termines + ' / ' + courses.length + ' cours terminés • ' + global + '% de progression';
-      document.getElementById('barGlobal').style.width = global + '%';
-      document.getElementById('listeCours').innerHTML = courses.map((c,i)=>{
-        const s = prog['cours_'+i] || 0;
-        const type = getType(c);
-        return `<div class="cours-card" onclick="window.location.href='cours.html?id=${c.id}&type=${type}'">
-          <img src="${getIcone(c)}" alt="${c.title}">
-          <div class="info"><h3>${c.title}</h3><small>${c.level||'Débutant'} • ${c.type||'Vidéo'}</small><div class="bar"><div style="width:${s}%"></div></div><small>${s}%</small></div>
-          <span class="${s===100?'badge-termine':'badge-en-cours'}">${s===100?'✅ Terminé':'▶ Continuer'}</span>
-        </div>`;
-      }).join('');
-    }catch(e){
-      document.getElementById('listeCours').innerHTML = '<p style="color:#888">Backend non démarré. Lance le serveur sur le port 5000.</p>';
-    }
-  }
-  load();
+function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
 </script>
 </body>
 </html>

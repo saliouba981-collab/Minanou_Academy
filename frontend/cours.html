@@ -5,102 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cours - Minanou Academy</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { background: #f4f4f4; }
-  header { background: #1a1a2e; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
-  header a { color: white; text-decoration: none; }
-  .container { display: flex; max-width: 1100px; margin: 20px auto; gap: 20px; padding: 0 15px; }
-  .sidebar { width: 280px; background: white; border-radius: 10px; padding: 20px; height: fit-content; }
-  .sidebar h2 { font-size: 18px; margin-bottom: 5px; }
-  .sidebar p { color: #666; font-size: 13px; margin-bottom: 15px; }
-  .chapter-item { padding: 12px; border-radius: 8px; cursor: pointer; margin-bottom: 8px; border: 1px solid #eee; }
-  .chapter-item:hover { background: #f0f0ff; }
-  .chapter-item.active { background: #6c5ce7; color: white; }
-  .content { flex: 1; background: white; border-radius: 10px; padding: 30px; }
-  .content h1 { font-size: 24px; margin-bottom: 15px; }
-  .content .body { line-height: 1.8; color: #333; white-space: pre-wrap; font-size: 16px; }
-  .btn-next { margin-top: 25px; background: #6c5ce7; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-size: 15px; }
-  .btn-next:disabled { background: #ccc; cursor: not-allowed; }
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#f5f5f5; }
+header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
+.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
+#menu { display:flex; gap:20px; }
+#menu a { color:white; text-decoration:none; }
+.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
+.bottom-nav { display:none !important; }
+.container { display:flex; gap:20px; padding:20px; }
+.sidebar { width:280px; background:white; padding:15px; border-radius:10px; height:fit-content; }
+.sidebar a { display:block; padding:10px; color:#222; text-decoration:none; border-bottom:1px solid #eee; }
+.content { flex:1; background:white; padding:25px; border-radius:10px; }
+@media (max-width:768px){
+.hamburger{display:block;}
+#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
+#menu.open{display:flex;}
+.container{flex-direction:column;}
+.sidebar{width:100%; max-height:220px; overflow-y:auto;}
+.content{width:100%; padding:15px;}
+}
 </style>
 </head>
 <body>
-
 <header>
-  <a href="index.html"><strong>Minanou Academy</strong></a>
-  <a href="index.html">← Retour</a>
+<a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu">
+<a href="index.html">Accueil</a>
+<a href="catalogue.html">Catalogue</a>
+<a href="cours.html">Cours</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="quiz.html">Quiz</a>
+<a href="pdf.html">PDF</a>
+<a href="auth.html">Mon Compte</a>
+</nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
 </header>
-
 <div class="container">
-  <div class="sidebar">
-    <h2 id="course-title">Chargement...</h2>
-    <p id="course-desc"></p>
-    <div id="chapters-list"></div>
-  </div>
-
-  <div class="content">
-    <h1 id="chapter-title">Choisir un chapitre</h1>
-    <div class="body" id="chapter-body">Clique sur un chapitre à gauche.</div>
-    <button class="btn-next" id="btn-next" onclick="nextChapter()">Chapitre suivant →</button>
-  </div>
+<div class="sidebar">
+<h3>Chapitres</h3>
+<a href="#">HTML 1 - Introduction</a>
+<a href="#">HTML 2 - Balises</a>
+<a href="#">HTML 3 - Liens et Images</a>
+<a href="#">CSS 1 - Introduction</a>
+<a href="#">CSS 2 - Couleurs</a>
+<a href="#">JS 1 - Variables</a>
 </div>
-
+<div class="content">
+<h1>HTML 1 - Introduction</h1><br>
+<p>Bienvenue dans le cours HTML. Ici tu vas apprendre à créer ta première page web.</p><br>
+<p><b>Exemple :</b></p><br>
+<pre>&lt;h1&gt;Bonjour&lt;/h1&gt;</pre>
+</div>
+</div>
 <script>
-const API = 'https://minanou-academy-backend.onrender.com';
-const params = new URLSearchParams(window.location.search);
-const courseId = params.get('id') || 1;
-let chapters = [];
-let currentIndex = 0;
-
-async function loadCourse() {
-  try {
-    const resCourse = await fetch(`${API}/api/courses/${courseId}`);
-    const course = await resCourse.json();
-    document.getElementById('course-title').textContent = course.title || course.name || 'Cours';
-    document.getElementById('course-desc').textContent = course.description || '';
-
-    const resCh = await fetch(`${API}/api/courses/${courseId}/chapters`);
-    chapters = await resCh.json();
-
-    const list = document.getElementById('chapters-list');
-    list.innerHTML = '';
-    if (!chapters || chapters.length === 0) {
-      list.innerHTML = '<p>Aucun chapitre pour ce cours.</p>';
-      return;
-    }
-
-    chapters.forEach((ch, i) => {
-      const div = document.createElement('div');
-      div.className = 'chapter-item' + (i === 0 ? ' active' : '');
-      div.textContent = ch.title;
-      div.onclick = () => showChapter(i);
-      list.appendChild(div);
-    });
-
-    showChapter(0);
-  } catch (e) {
-    document.getElementById('course-title').textContent = 'Erreur de chargement';
-    console.error(e);
-  }
-}
-
-function showChapter(i) {
-  currentIndex = i;
-  const ch = chapters[i];
-  document.querySelectorAll('.chapter-item').forEach((el, idx) => {
-    el.classList.toggle('active', idx === i);
-  });
-  document.getElementById('chapter-title').textContent = ch.title;
-  // C'est ici que le contenu s'affiche : on prend content, sinon body, sinon description
-  const text = ch.content || ch.body || ch.description || 'Contenu vide.';
-  document.getElementById('chapter-body').textContent = text;
-  document.getElementById('btn-next').disabled = (i >= chapters.length - 1);
-}
-
-function nextChapter() {
-  if (currentIndex < chapters.length - 1) showChapter(currentIndex + 1);
-}
-
-loadCourse();
+function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
 </script>
 </body>
 </html>

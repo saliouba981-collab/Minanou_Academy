@@ -3,90 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minanou Academy - PDF</title>
+<title>PDF - Minanou Academy</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:#fff;padding:20px}
-h1{text-align:center;margin-bottom:20px;color:#38bdf8}
-.cours{background:#1e293b;border-radius:12px;padding:18px;margin-bottom:18px}
-.cours h2{color:#38bdf8;margin-bottom:12px}
-.pdf{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pdf b{font-size:15px}
-.pdf span{font-size:13px;color:#94a3b8}
-.pdf a{background:#38bdf8;color:#000;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;white-space:nowrap}
-.pdf a:hover{background:#fff}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#f5f5f5; }
+header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#1a1a2e; color:white; position:sticky; top:0; z-index:1000; }
+.logo { font-size:20px; font-weight:bold; color:white; text-decoration:none; }
+#menu { display:flex; gap:20px; }
+#menu a { color:white; text-decoration:none; }
+.hamburger { display:none; font-size:26px; background:none; border:none; color:white; cursor:pointer; }
+.bottom-nav { display:none !important; }
+.wrap { padding:20px; }
+.card { background:white; padding:20px; border-radius:10px; margin-top:15px; display:flex; justify-content:space-between; align-items:center; }
+.card a { background:#e94560; color:white; padding:10px 15px; border-radius:8px; text-decoration:none; }
+@media (max-width:768px){
+.hamburger{display:block;}
+#menu{display:none; position:absolute; top:58px; left:0; right:0; background:#1a1a2e; flex-direction:column; padding:15px 20px; gap:15px;}
+#menu.open{display:flex;}
+.card{flex-direction:column; gap:10px; align-items:flex-start;}
+}
 </style>
 </head>
 <body>
-<h1>📚 Minanou Academy - Cours PDF</h1>
-<div id="liste"></div>
+<header>
+<a href="index.html" class="logo">Minanou Academy</a>
+<nav id="menu">
+<a href="index.html">Accueil</a>
+<a href="catalogue.html">Catalogue</a>
+<a href="cours.html">Cours</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="quiz.html">Quiz</a>
+<a href="pdf.html">PDF</a>
+<a href="auth.html">Mon Compte</a>
+</nav>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
+</header>
+<div class="wrap">
+<h1>Mes PDF</h1>
+<div class="card"><span>📄 Cours HTML - PDF</span><a href="#">Télécharger</a></div>
+<div class="card"><span>📄 Cours CSS - PDF</span><a href="#">Télécharger</a></div>
+<div class="card"><span>📄 Cours JavaScript - PDF</span><a href="#">Télécharger</a></div>
+</div>
 <script>
-const cours = {
-algorithme: { titre:"Algorithme", liste:[
-{ nom:"Seq1 - Enregistrements", fichier:"PDF/algorithme/Seq1_Enregistrements.pdf", taille:"621 Ko", desc:"Enregistrements" },
-{ nom:"Seq2 - Tableaux", fichier:"PDF/algorithme/Seq2_Tableaux.pdf", taille:"1,25 Mo", desc:"Tableaux" },
-{ nom:"Seq3 - Pointeurs Listes", fichier:"PDF/algorithme/Seq3_Pointeurs_Listes.pdf", taille:"358 Ko", desc:"Pointeurs, Listes" },
-{ nom:"Seq3 - Pointeurs Listes Diapos", fichier:"PDF/algorithme/Seq3_Pointeurs_Listes_Diapos.pdf", taille:"4,44 Mo", desc:"Diapos - Pointeurs, Listes" }
-]},
-css3: { titre:"CSS 3", liste:[
-{ nom:"Seq1 - CSS 3", fichier:"PDF/css 3/Seq1_CSS3.pdf", taille:"PDF", desc:"CSS 3 - Sequence 1" },
-{ nom:"Seq2 - CSS 3", fichier:"PDF/css 3/Seq2_CSS3.pdf", taille:"PDF", desc:"CSS 3 - Sequence 2" }
-]},
-frameworksClient: { titre:"Frameworks JS Cote Client", liste:[
-{ nom:"SEQ 01 - Frameworks Web Cote Client", fichier:"PDF/fromworkjs-coté-client/SEQ 01_FRAMEWORKS WEB CÔTE CLIENT.pdf", taille:"PDF", desc:"Frameworks Web Cote Client - Sequence 1" },
-{ nom:"SEQ 02 - Frameworks Web Cote Client", fichier:"PDF/fromworkjs-coté-client/SEQ 02_FRAMEWORKS WEB CÔTE CLIENT.pdf", taille:"PDF", desc:"Frameworks Web Cote Client - Sequence 2" },
-{ nom:"SEQ 03 - Frameworks Web Cote Client", fichier:"PDF/fromworkjs-coté-client/SEQ 03_FRAMEWORKS WEB CÔTE CLIENT.pdf", taille:"PDF", desc:"Frameworks Web Cote Client - Sequence 3" }
-]},
-frameworksServeur: { titre:"Frameworks JS Cote Serveur", liste:[
-{ nom:"Chapitre 1", fichier:"PDF/fromworkjs-coté-serveur/Chapitre 1 (1).pdf", taille:"PDF", desc:"Frameworks JS Cote Serveur - Chapitre 1" },
-{ nom:"Chapitre 2", fichier:"PDF/fromworkjs-coté-serveur/Chapitre 2.pdf", taille:"PDF", desc:"Frameworks JS Cote Serveur - Chapitre 2" },
-{ nom:"Chapitre 3", fichier:"PDF/fromworkjs-coté-serveur/Chapitre 3.pdf", taille:"PDF", desc:"Frameworks JS Cote Serveur - Chapitre 3" },
-{ nom:"Chapitre 4", fichier:"PDF/fromworkjs-coté-serveur/Chapitre 4.pdf", taille:"PDF", desc:"Frameworks JS Cote Serveur - Chapitre 4" }
-]},
-html5: { titre:"HTML 5", liste:[
-{ nom:"Seq1 - HTML 5", fichier:"PDF/html 5/Seq1_HTML5.pdf", taille:"PDF", desc:"HTML 5 - Sequence 1" },
-{ nom:"Seq2 - HTML 5", fichier:"PDF/html 5/Seq2_HTML5.pdf", taille:"PDF", desc:"HTML 5 - Sequence 2" },
-{ nom:"Seq3 - HTML 5", fichier:"PDF/html 5/Seq3_HTML5.pdf", taille:"PDF", desc:"HTML 5 - Sequence 3" },
-{ nom:"Seq4 - HTML 5", fichier:"PDF/html 5/Seq4_HTML5.pdf", taille:"PDF", desc:"HTML 5 - Sequence 4" }
-]},
-javascript: { titre:"JavaScript", liste:[
-{ nom:"Chapitre 1 - JS", fichier:"PDF/javascript/Chap1_JS.pdf", taille:"541 Ko", desc:"JavaScript - Chapitre 1" },
-{ nom:"Chapitre 2 - JS", fichier:"PDF/javascript/Chap2_JS.pdf", taille:"0,97 Mo", desc:"JavaScript - Chapitre 2" },
-{ nom:"Chapitre 3 - JS", fichier:"PDF/javascript/Chap3_JS.pdf", taille:"1,24 Mo", desc:"JavaScript - Chapitre 3" },
-{ nom:"Chapitre 4 - JS", fichier:"PDF/javascript/Chap4_JS.pdf", taille:"681 Ko", desc:"JavaScript - Chapitre 4" },
-{ nom:"Chapitre 5 - JS", fichier:"PDF/javascript/Chap5_JS.pdf", taille:"922 Ko", desc:"JavaScript - Chapitre 5" }
-]},
-langageC: { titre:"Langage C", liste:[
-{ nom:"LANGAGE C", fichier:"PDF/langageC/LANGAGE C.pdf", taille:"386 Ko", desc:"Langage C - Cours complet" },
-{ nom:"Chapitre 3 - Langage C", fichier:"PDF/langageC/Chapitre 3 Langage C.pdf", taille:"139 Ko", desc:"Langage C - Chapitre 3" },
-{ nom:"Les Tableaux", fichier:"PDF/langageC/Les Tableaux.pdf", taille:"339 Ko", desc:"Langage C - Les Tableaux" }
-]},
-php: { titre:"PHP", liste:[
-{ nom:"SEQ 01 - Langage PHP de Base", fichier:"PDF/php/SEQ 01 - LANGAGE PHP DE BASE.pdf", taille:"1,14 Mo", desc:"PHP - Sequence 1" },
-{ nom:"SEQ 02 - Langage PHP de Base", fichier:"PDF/php/SEQ 02 - LANGAGE PHP DE BASE.pdf", taille:"793 Ko", desc:"PHP - Sequence 2" },
-{ nom:"COURS SEQ 03 - Langage PHP de Base", fichier:"PDF/php/COURS SEQ 03 - LANGAGE PHP DE BASE.pdf", taille:"241 Ko", desc:"PHP - Sequence 3" },
-{ nom:"COURS SEQ 04 - Langage PHP de Base", fichier:"PDF/php/COURS SEQ 04 - LANGAGE PHP DE BASE.pdf", taille:"891 Ko", desc:"PHP - Sequence 4" },
-{ nom:"COURS SEQ 05 - Langage PHP de Base", fichier:"PDF/php/COURS SEQ 05 - LANGAGE PHP DE BASE.pdf", taille:"439 Ko", desc:"PHP - Sequence 5" }
-]},
-python: { titre:"Python", liste:[
-{ nom:"Apprendre Python 3", fichier:"PDF/python/apprendre_python3_5.pdf", taille:"6,12 Mo", desc:"print, typage dynamique, while, if, fonctions, listes, dictionnaires" }
-]},
-sql: { titre:"SQL", liste:[
-{ nom:"Sequence 2 - SGBD", fichier:"PDF/sql/sequence2-SGBD.pdf", taille:"PDF", desc:"SQL - SGBD" },
-{ nom:"Sequence 1 - Rappel Algebre Relationnelle", fichier:"PDF/sql/sequence11-Rappel_AlgèbreRelationnelle.pdf", taille:"PDF", desc:"SQL - Rappel Algebre Relationnelle" },
-{ nom:"Sequence 3 - DML", fichier:"PDF/sql/sequence33-DML.pdf", taille:"PDF", desc:"SQL - DML" }
-]}
-};
-let html="";
-for(let k in cours){
-  let c=cours[k];
-  html+=`<div class="cours"><h2>${c.titre} (${c.liste.length})</h2>`;
-  c.liste.forEach(p=>{
-    html+=`<div class="pdf"><div><b>${p.nom}</b><br><span>${p.desc} • ${p.taille}</span></div><a href="${p.fichier}" target="_blank">Ouvrir</a></div>`;
-  });
-  html+=`</div>`;
-}
-document.getElementById("liste").innerHTML=html;
+function toggleMenu(){ document.getElementById('menu').classList.toggle('open'); }
 </script>
 </body>
 </html>
