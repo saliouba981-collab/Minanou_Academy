@@ -1,121 +1,61 @@
 const mysql = require('mysql2/promise');
-require('dotenv').config();
 
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'codemaster',
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   port: process.env.DB_PORT || 3306,
   waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  ssl: { rejectUnauthorized: false }
 });
 
-async function init() {
-  try {
-    await pool.query(`CREATE TABLE IF NOT EXISTS users (
+async function initDb() {
+  // Table chapters
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS chapters (
       id INT AUTO_INCREMENT PRIMARY KEY,
-      name VARCHAR(100),
-      email VARCHAR(100) UNIQUE,
-      password VARCHAR(255)
-    )`);
-    console.log("Table users prête");
+      course_id INT NOT NULL,
+      title VARCHAR(255) NOT NULL,
+      content TEXT NOT NULL,
+      order_index INT DEFAULT 0
+    )
+  `);
 
-    await pool.query(`CREATE TABLE IF NOT EXISTS courses (
-      id INT AUTO_INCREMENT PRIMARY KEY,
-      title VARCHAR(255),
-      description TEXT,
-      category VARCHAR(100),
-      level VARCHAR(50) DEFAULT 'Débutant',
-      type VARCHAR(50) DEFAULT 'Vidéo'
-    )`);
-    console.log("Table courses prête");
+  // On efface les anciens chapitres trop courts et on remet tout
+  await pool.query(`DELETE FROM chapters`);
 
-    await pool.query(`CREATE TABLE IF NOT EXISTS chapters (
-      id INT AUTO_INCREMENT PRIMARY KEY,
-      course_id INT,
-      title VARCHAR(255),
-      content TEXT,
-      position INT DEFAULT 0
-    )`);
-    console.log("Table chapters prête");
+  const chapters = [
+    // ========== HTML - id 1 ==========
+    [1, 'HTML 1 - Structure d\'une page', `<h3>Qu'est-ce que HTML ?</h3><p>HTML = HyperText Markup Language. C'est le squelette de toutes les pages web.</p><p>Une page commence toujours par :</p><pre>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n  &lt;head&gt;\n    &lt;title&gt;Ma page&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Bonjour&lt;/h1&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</pre><p><b>&lt;head&gt;</b> : infos invisibles (titre, CSS). <b>&lt;body&gt;</b> : ce que l'utilisateur voit.</p>`, 1],
+    [1, 'HTML 2 - Titres et paragraphes', `<h3>Titres et paragraphes</h3><p>On a 6 niveaux de titres, de h1 (le plus grand) à h6.</p><pre>&lt;h1&gt;Titre principal&lt;/h1&gt;\n&lt;h2&gt;Sous-titre&lt;/h2&gt;\n&lt;p&gt;Ceci est un paragraphe. On écrit le texte ici.&lt;/p&gt;</pre><p><b>Règle :</b> un seul h1 par page, c'est le titre principal.</p>`, 2],
+    [1, 'HTML 3 - Liens et images', `<h3>Liens et images</h3><p>Un lien : &lt;a href="https://google.com"&gt;Aller sur Google&lt;/a&gt;</p><p>Une image : &lt;img src="photo.jpg" alt="Description"&gt;</p><pre>&lt;a href="cours.html"&gt;Voir le cours&lt;/a&gt;\n&lt;img src="logo.png" alt="Logo du site"&gt;</pre><p><b>href</b> = destination du lien. <b>src</b> = source de l'image. <b>alt</b> = texte si l'image ne charge pas.</p>`, 3],
+    [1, 'HTML 4 - Listes et formulaires', `<h3>Listes et formulaires</h3><p>Liste à puces : &lt;ul&gt; + &lt;li&gt;. Liste numérotée : &lt;ol&gt; + &lt;li&gt;.</p><pre>&lt;ul&gt;\n  &lt;li&gt;Pain&lt;/li&gt;\n  &lt;li&gt;Lait&lt;/li&gt;\n&lt;/ul&gt;\n\n&lt;form&gt;\n  &lt;input type="text" placeholder="Ton nom"&gt;\n  &lt;button&gt;Envoyer&lt;/button&gt;\n&lt;/form&gt;</pre>`, 4],
 
-    const [rows] = await pool.query(`SELECT COUNT(*) as total FROM courses`);
-    if (rows[0].total === 0) {
-      await pool.query(`INSERT INTO courses (title, description, category, level, type) VALUES
-        ('HTML - Les bases', 'Apprends à structurer une page web', 'HTML', 'Débutant', 'Vidéo'),
-        ('CSS - Le style', 'Mets en forme tes pages web', 'CSS', 'Débutant', 'Vidéo'),
-        ('JavaScript - Les bases', 'Rends tes pages interactives', 'JavaScript', 'Débutant', 'Vidéo'),
-        ('Python - Les bases', 'Apprends le langage le plus populaire', 'Python', 'Débutant', 'Vidéo'),
-        ('PHP - Les bases', 'Crée des sites dynamiques', 'PHP', 'Débutant', 'Vidéo'),
-        ('SQL / MySQL', 'Apprends les bases de données', 'SQL', 'Débutant', 'Vidéo'),
-        ('Node.js', 'Crée ton premier serveur', 'Node', 'Intermédiaire', 'Vidéo'),
-        ('React', 'Crée des interfaces modernes', 'React', 'Intermédiaire', 'Vidéo'),
-        ('Algorithmique', 'Apprends à réfléchir comme un développeur', 'Algo', 'Débutant', 'Vidéo'),
-        ('Langage C', 'Comprends les bases de la programmation', 'Langage C', 'Débutant', 'Vidéo')
-      `);
-      console.log("Cours ajoutés");
-    }
-        // --- CHAPITRES ---
-    const [chRows] = await pool.query(`SELECT COUNT(*) as total FROM chapters`);
-    if (chRows[0].total === 0) {
-      await pool.query(`INSERT INTO chapters (course_id, title, content, position) VALUES
-        (1, 'HTML 1 - Introduction', 'HTML signifie HyperText Markup Language. Cest le langage qui structure une page web : titres, paragraphes, images, liens.', 1),
-        (1, 'HTML 2 - Les balises de base', 'Les balises principales : h1 pour le titre, p pour un paragraphe, a pour un lien, img pour une image, ul pour une liste.', 2),
-        (1, 'HTML 3 - Les liens et images', 'Pour un lien : <a href=https://google.com>Google</a>. Pour une image : <img src=photo.jpg alt=Ma photo>.', 3),
-        (1, 'HTML 4 - Les formulaires', 'Un formulaire permet a lutilisateur denvoyer des infos : form, input, button. Exemple : formulaire dinscription.', 4),
+    // ========== CSS - id 2 ==========
+    [2, 'CSS 1 - Introduction', `<h3>Qu'est-ce que CSS ?</h3><p>CSS = Cascading Style Sheets. C'est le maquillage de la page : couleurs, tailles, positions.</p><pre>h1 {\n  color: red;\n  font-size: 32px;\n}</pre><p>On sélectionne la balise (h1), puis on donne des propriétés : color, font-size, background...</p>`, 1],
+    [2, 'CSS 2 - Couleurs et textes', `<h3>Couleurs et textes</h3><pre>p {\n  color: #333;\n  font-size: 16px;\n  font-weight: bold;\n  text-align: center;\n}</pre><p>Les couleurs peuvent être en nom (red), en hex (#ff0000) ou en rgb (255,0,0).</p>`, 2],
+    [2, 'CSS 3 - Boîtes et marges', `<h3>Le modèle de boîte</h3><p>Chaque élément est une boîte : contenu + padding + border + margin.</p><pre>.carte {\n  padding: 20px;\n  margin: 10px;\n  border: 1px solid #ddd;\n  border-radius: 10px;\n}</pre><p><b>padding</b> = espace à l'intérieur. <b>margin</b> = espace à l'extérieur.</p>`, 3],
+    [2, 'CSS 4 - Flexbox', `<h3>Flexbox pour aligner</h3><p>Flexbox permet d'aligner facilement des éléments en ligne ou en colonne.</p><pre>.conteneur {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 10px;\n}</pre><p>C'est la méthode moderne pour faire des menus, des cartes, des layouts.</p>`, 4],
 
-        (2, 'CSS 1 - Introduction', 'CSS sert a mettre en forme : couleurs, tailles, marges, position. Sans CSS, un site est tout blanc.', 1),
-        (2, 'CSS 2 - Les selecteurs', 'Pour cibler : p { color: red; }. .ma-classe pour une classe, #mon-id pour un id.', 2),
-        (2, 'CSS 3 - Box Model', 'Chaque element a : contenu, padding, border, margin. Cest la base pour bien aligner.', 3),
-        (2, 'CSS 4 - Flexbox', 'display: flex permet daligner facilement. justify-content pour horizontal, align-items pour vertical.', 4),
+    // ========== JavaScript - id 3 ==========
+    [3, 'JavaScript 1 - Introduction', `<h3>Qu'est-ce que JavaScript ?</h3><p>JavaScript rend les pages interactives : boutons qui réagissent, menus, calculs, quiz.</p><pre>let nom = "Saliou";\nconsole.log("Bonjour " + nom);\n// Affiche : Bonjour Saliou</pre><p>HTML = squelette, CSS = style, JS = cerveau.</p>`, 1],
+    [3, 'JavaScript 2 - Variables', `<h3>Variables</h3><p>Une variable, c'est une boîte qui garde une valeur.</p><pre>let age = 20;\nlet prenom = "Awa";\nconst PI = 3.14;\n\nage = age + 1; // 21</pre><p><b>let</b> = peut changer. <b>const</b> = ne change jamais.</p>`, 2],
+    [3, 'JavaScript 3 - Conditions et boucles', `<h3>Conditions et boucles</h3><p>Condition : on choisit selon la situation.</p><pre>let note = 16;\nif (note >= 10) {\n  console.log("Réussi !");\n} else {\n  console.log("Raté");\n}\n\nfor (let i = 1; i <= 3; i++) {\n  console.log("Tour " + i);\n}</pre>`, 3],
+    [3, 'JavaScript 4 - Fonctions', `<h3>Fonctions</h3><p>Une fonction, c'est un bloc de code réutilisable.</p><pre>function direBonjour(nom) {\n  return "Bonjour " + nom;\n}\n\nconsole.log(direBonjour("Moussa"));\n// Bonjour Moussa</pre><p>On l'écrit une fois, on l'appelle partout.</p>`, 4],
 
-        (3, 'JavaScript 1 - Introduction', 'JavaScript rend les pages interactives : boutons qui reagissent, menus, calculs.', 1),
-        (3, 'JavaScript 2 - Variables', 'let nom = Saliou; const age = 20; Les variables stockent des infos.', 2),
-        (3, 'JavaScript 3 - Conditions', 'if (age >= 18) { Majeur } else { Mineur }', 3),
-        (3, 'JavaScript 4 - Fonctions', 'function direBonjour(nom) { return Bonjour + nom; } Une fonction cest un bloc reutilisable.', 4),
+    // ========== Python - id 4 ==========
+    [4, 'Python 1 - Introduction', `<h3>Qu'est-ce que Python ?</h3><p>Python est un langage simple et puissant, utilisé pour le web, l'IA, les données.</p><pre>print("Bonjour le monde")</pre><p>Pas de point-virgule, pas d'accolades, juste l'indentation (les espaces).</p>`, 1],
+    [4, 'Python 2 - Variables', `<h3>Variables en Python</h3><pre>nom = "Saliou"\nage = 20\nprint(nom, age)</pre><p>Pas besoin de déclarer le type. Python comprend tout seul : texte, nombre, etc.</p>`, 2],
+    [4, 'Python 3 - Conditions et boucles', `<h3>Conditions et boucles</h3><pre>note = 16\nif note >= 10:\n    print("Réussi !")\nelse:\n    print("Raté")\n\nfor i in range(3):\n    print("Tour", i)</pre><p>Attention : en Python, l'indentation est OBLIGATOIRE.</p>`, 3],
+    [4, 'Python 4 - Fonctions', `<h3>Fonctions en Python</h3><pre>def dire_bonjour(nom):\n    return "Bonjour " + nom\n\nprint(dire_bonjour("Awa"))</pre><p><b>def</b> = définir une fonction. On la réutilise après.</p>`, 4],
+  ];
 
-        (4, 'Python 1 - Introduction', 'Python est le langage le plus simple pour commencer. Utilise pour le web, lIA, lautomatisation.', 1),
-        (4, 'Python 2 - Variables', 'nom = Saliou | age = 20 | print(nom) - Pas besoin de declarer le type.', 2),
-        (4, 'Python 3 - Conditions et boucles', 'if age >= 18: print(Majeur) | for i in range(5): print(i)', 3),
-        (4, 'Python 4 - Fonctions', 'def dire_bonjour(nom): return Bonjour + nom', 4),
-
-        (5, 'PHP 1 - Introduction', 'PHP permet de creer des sites dynamiques. Il tourne sur le serveur.', 1),
-        (5, 'PHP 2 - Variables', '$nom = Saliou; echo $nom; En PHP toutes les variables commencent par $.', 2),
-        (5, 'PHP 3 - Formulaires', '$_POST[email] permet de recuperer ce que lutilisateur a tape dans un formulaire.', 3),
-        (5, 'PHP 4 - Connexion BDD', 'PDO permet de connecter PHP a MySQL pour enregistrer les utilisateurs.', 4),
-
-        (6, 'SQL 1 - Introduction', 'SQL permet de parler aux bases de donnees : creer, lire, modifier, supprimer.', 1),
-        (6, 'SQL 2 - SELECT', 'SELECT * FROM users; - Pour voir tous les utilisateurs.', 2),
-        (6, 'SQL 3 - INSERT / UPDATE / DELETE', 'INSERT INTO users (name) VALUES (Saliou); | UPDATE users SET name=Ba WHERE id=1; | DELETE FROM users WHERE id=1;', 3),
-        (6, 'SQL 4 - Les jointures', 'SELECT * FROM users JOIN courses ON ... - Pour lier 2 tables.', 4),
-
-        (7, 'Node.js 1 - Introduction', 'Node.js permet de faire du JavaScript cote serveur. Cest ce que ton backend utilise.', 1),
-        (7, 'Node.js 2 - Express', 'app.get(/api/courses, ...) - Creer une API en 3 lignes.', 2),
-        (7, 'Node.js 3 - Les routes', 'GET pour lire, POST pour creer, DELETE pour supprimer.', 3),
-        (7, 'Node.js 4 - Deployer sur Render', 'Pousser sur GitHub, connecter Render, et cest en ligne.', 4),
-
-        (8, 'React 1 - Introduction', 'React permet de creer des interfaces modernes avec des composants reutilisables.', 1),
-        (8, 'React 2 - Composants', 'function MonBouton() { return <button>Clique</button> }', 2),
-        (8, 'React 3 - useState', 'const [count, setCount] = useState(0); Pour memoriser une valeur.', 3),
-        (8, 'React 4 - Props', 'Les props permettent de passer des donnees dun composant a un autre.', 4),
-
-        (9, 'Algorithmique 1 - Introduction', 'Lalgorithmique cest apprendre a reflechir comme un developpeur, etape par etape.', 1),
-        (9, 'Algorithmique 2 - Les variables', 'Une variable cest une boite qui stocke une valeur.', 2),
-        (9, 'Algorithmique 3 - Les boucles', 'Repeter une action : pour i de 1 a 5, afficher i.', 3),
-        (9, 'Algorithmique 4 - Les conditions', 'Si ... alors ... sinon ...', 4),
-
-        (10, 'Langage C 1 - Introduction', 'Le C est le langage qui a cree les autres. Il est rapide et proche de la machine.', 1),
-        (10, 'Langage C 2 - Hello World', '#include <stdio.h> int main() { printf(Bonjour); return 0; }', 2),
-        (10, 'Langage C 3 - Variables', 'int age = 20; char lettre = A; float prix = 12.5;', 3),
-        (10, 'Langage C 4 - Boucles', 'for (int i=0; i<5; i++) { printf(%d, i); }', 4)
-      `);
-      console.log("Chapitres ajoutés");
-    }
-  } catch (err) {
-    console.error("Erreur init DB:", err.message);
+  for (const [course_id, title, content, order_index] of chapters) {
+    await pool.query(`INSERT INTO chapters (course_id, title, content, order_index) VALUES (?, ?, ?, ?)`, [course_id, title, content, order_index]);
   }
+  console.log('Chapitres complets insérés :', chapters.length);
 }
-init();
 
-module.exports = pool;
+module.exports = { pool, initDb };
