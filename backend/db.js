@@ -31,6 +31,15 @@ async function init() {
     )`);
     console.log("Table courses prête");
 
+    await pool.query(`CREATE TABLE IF NOT EXISTS chapters (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      course_id INT,
+      title VARCHAR(255),
+      content TEXT,
+      position INT DEFAULT 0
+    )`);
+    console.log("Table chapters prête");
+
     const [rows] = await pool.query(`SELECT COUNT(*) as total FROM courses`);
     if (rows[0].total === 0) {
       await pool.query(`INSERT INTO courses (title, description, category, level, type) VALUES
