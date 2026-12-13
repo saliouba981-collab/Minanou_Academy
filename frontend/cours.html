@@ -13,8 +13,9 @@ header{display:flex;justify-content:space-between;align-items:center;padding:15p
 .hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
 .bottom-nav{display:none!important}
 .container{display:flex;gap:20px;padding:20px}
-.sidebar{width:280px;background:white;padding:15px;border-radius:10px;height:fit-content}
-.sidebar a{display:block;padding:10px;color:#222;text-decoration:none;border-bottom:1px solid #eee;cursor:pointer}
+.sidebar{width:300px;background:white;padding:15px;border-radius:10px;height:fit-content}
+.sidebar h3{margin-bottom:10px}
+.sidebar a{display:block;padding:10px;color:#222;text-decoration:none;border-bottom:1px solid #eee;cursor:pointer;font-size:14px}
 .sidebar a.active{background:#e94560;color:white;border-radius:6px}
 .content{flex:1;background:white;padding:25px;border-radius:10px;min-width:0}
 .video-box{position:relative;width:100%;padding-bottom:56.25%;margin:15px 0;background:#000;border-radius:10px;overflow:hidden}
@@ -27,7 +28,7 @@ pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top
 #pdfViewer iframe{width:100%;height:500px;border:0}
 #pdfViewer .topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#1a1a2e;color:white;font-size:14px}
 #pdfViewer .topbar button{background:#e94560;color:white;border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
-@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.container{flex-direction:column}.sidebar{width:100%;max-height:220px;overflow-y:auto}.content{width:100%;padding:15px}#pdfViewer iframe{height:400px}}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.container{flex-direction:column}.sidebar{width:100%;max-height:260px;overflow-y:auto}.content{width:100%;padding:15px}#pdfViewer iframe{height:400px}}
 </style>
 </head>
 <body>
@@ -37,26 +38,34 @@ pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top
 <button class="hamburger" onclick="toggleMenu()">☰</button>
 </header>
 <div class="container">
-<div class="sidebar"><h3>Chapitres</h3>
+<div class="sidebar"><h3>📚 Tous les Chapitres</h3>
 <a onclick="showCourse('html1',this)" class="active">HTML 1 - Introduction</a>
 <a onclick="showCourse('html2',this)">HTML 2 - Balises</a>
 <a onclick="showCourse('html3',this)">HTML 3 - Liens et Images</a>
 <a onclick="showCourse('css1',this)">CSS 1 - Introduction</a>
 <a onclick="showCourse('css2',this)">CSS 2 - Couleurs</a>
+<a onclick="showCourse('css3',this)">CSS 3 - Flexbox</a>
 <a onclick="showCourse('js1',this)">JS 1 - Variables</a>
+<a onclick="showCourse('js2',this)">JS 2 - Conditions et Boucles</a>
+<a onclick="showCourse('python1',this)">Python 1 - Introduction</a>
+<a onclick="showCourse('python2',this)">Python 2 - Variables et Conditions</a>
+<a onclick="showCourse('c1',this)">C 1 - Introduction</a>
+<a onclick="showCourse('c2',this)">C 2 - Variables et printf</a>
+<a onclick="showCourse('php1',this)">PHP 1 - Introduction</a>
+<a onclick="showCourse('php2',this)">PHP 2 - MySQL et PDO</a>
+<a onclick="showCourse('sql1',this)">SQL 1 - Bases CREATE SELECT</a>
+<a onclick="showCourse('sql2',this)">SQL 2 - INSERT UPDATE DELETE</a>
 </div>
 <div class="content">
 <h1 id="titre">HTML 1 - Introduction</h1>
-<p id="texte">Bienvenue dans le cours HTML.</p>
-<div class="video-box"><iframe id="video" src="https://www.youtube.com/embed/VIDEO_ID_1" allowfullscreen></iframe></div>
+<p id="texte">HTML sert à structurer ta page web.</p>
+<div class="video-box"><iframe id="video" src="https://www.youtube.com/embed/Y80juYcu3ZI" allowfullscreen></iframe></div>
 <p><b>Exemple :</b></p><pre id="code">&lt;h1&gt;Bonjour&lt;/h1&gt;</pre>
 <div class="btns">
-<!-- CORRIGE : plus de target=_blank, ca reste dans la page mobile -->
 <button class="btn btn-view" onclick="viewPDF()">👁️ Voir le PDF ici</button>
 <a id="pdfLink" href="PDF/html%205/Seq1_HTML5.pdf" download class="btn btn-pdf">⬇️ Télécharger PDF</a>
 <a href="quiz.html" class="btn btn-quiz">📝 Faire le Quiz</a>
 </div>
-<!-- Lecteur PDF INTEGRE - reste en mode portable -->
 <div id="pdfViewer">
 <div class="topbar"><span id="pdfTitle">PDF - HTML 1</span><button onclick="closePDF()">✕ Fermer</button></div>
 <iframe id="pdfFrame" src=""></iframe>
@@ -66,12 +75,22 @@ pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top
 function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
 let currentKey='html1';
 const cours={
-html1:{titre:"HTML 1 - Introduction",texte:"HTML sert à structurer ta page web.",code:"<h1>Bonjour</h1>\n<p>Ma première page</p>",youtube:"VIDEO_ID_1"},
-html2:{titre:"HTML 2 - Balises",texte:"Les balises h1, p, div, span organisent le contenu.",code:"<div>\n  <h2>Titre</h2>\n  <p>Paragraphe</p>\n</div>",youtube:"VIDEO_ID_2"},
-html3:{titre:"HTML 3 - Liens et Images",texte:"Avec <a> tu fais des liens, avec <img> des images.",code:"<a href='https://google.com'>Google</a>\n<img src='photo.jpg'>",youtube:"VIDEO_ID_3"},
-css1:{titre:"CSS 1 - Introduction",texte:"CSS sert à mettre en forme : couleurs, tailles.",code:"h1 { color: red; font-size: 30px; }",youtube:"VIDEO_ID_4"},
-css2:{titre:"CSS 2 - Couleurs",texte:"color, background, rgb(), #hex.",code:"p { color: #e94560; background: #f5f5f5; }",youtube:"VIDEO_ID_5"},
-js1:{titre:"JS 1 - Variables",texte:"JavaScript rend la page interactive.",code:"let nom = 'Saliou';\nconsole.log(nom);",youtube:"VIDEO_ID_6"}
+html1:{titre:"HTML 1 - Introduction",texte:"HTML sert à structurer ta page web. Cours complet en français - Pierre Giraud.",code:"<h1>Bonjour</h1>\n<p>Ma première page</p>",youtube:"Y80juYcu3ZI"},
+html2:{titre:"HTML 2 - Balises",texte:"Les balises h1, p, div, span organisent le contenu.",code:"<div>\n  <h2>Titre</h2>\n  <p>Paragraphe</p>\n</div>",youtube:"8FqZZrbnwkM"},
+html3:{titre:"HTML 3 - Liens et Images",texte:"Avec <a> tu fais des liens, avec <img> des images.",code:"<a href='https://google.com'>Google</a>\n<img src='photo.jpg'>",youtube:"HN4-7k0zC-Y"},
+css1:{titre:"CSS 1 - Introduction",texte:"CSS sert à mettre en forme : couleurs, tailles.",code:"h1 { color: red; font-size: 30px; }",youtube:"RUFK0mT0q2E"},
+css2:{titre:"CSS 2 - Couleurs",texte:"color, background, rgb(), #hex. L'essentiel HTML et CSS.",code:"p { color: #e94560; background: #f5f5f5; }",youtube:"Q-WXtlz_ZHE"},
+css3:{titre:"CSS 3 - Flexbox",texte:"Flexbox pour aligner et mettre en page. Bases CSS3.",code:".box { display: flex; justify-content: center; }",youtube:"ix7Cg5Bfgp8"},
+js1:{titre:"JS 1 - Variables",texte:"JavaScript rend la page interactive. Variables, tableaux.",code:"let nom = 'Saliou';\nconsole.log(nom);",youtube:"6u7iNFquuh0"},
+js2:{titre:"JS 2 - Conditions et Boucles",texte:"if / else, for, while. Logique de programmation.",code:"if (age >= 18) {\n  console.log('Majeur');\n}",youtube:"6u7iNFquuh0"},
+python1:{titre:"Python 1 - Introduction",texte:"Python est simple et puissant. Parfait pour débuter.",code:"print('Bonjour')\nprint('Minanou Academy')",youtube:"IbUYuqpisVk"},
+python2:{titre:"Python 2 - Variables et Conditions",texte:"Variables, types, if / elif / else en Python.",code:"age = 20\nif age >= 18:\n    print('Majeur')",youtube:"IbUYuqpisVk"},
+c1:{titre:"C 1 - Introduction",texte:"Le langage C, la base de la programmation. De A à Z.",code:"#include <stdio.h>\nint main() {\n  printf(\"Bonjour\");\n  return 0;\n}",youtube:"Y80juYcu3ZI"},
+c2:{titre:"C 2 - Variables et printf",texte:"Déclaration, printf, scanf, opérateurs en C.",code:"int age = 20;\nprintf(\"%d\", age);",youtube:"Y80juYcu3ZI"},
+php1:{titre:"PHP 1 - Introduction",texte:"PHP sert à créer des sites dynamiques.",code:"<?php echo 'Bonjour'; ?>",youtube:"22g_nZIVJ8s"},
+php2:{titre:"PHP 2 - MySQL et PDO",texte:"Connecter PHP à MySQL avec PDO, requêtes préparées.",code:"$pdo = new PDO('mysql:host=localhost;dbname=test','root','');",youtube:"22g_nZIVJ8s"},
+sql1:{titre:"SQL 1 - Bases CREATE SELECT",texte:"Créer une base, une table, et faire SELECT.",code:"CREATE TABLE eleves (id INT, nom VARCHAR(50));\nSELECT * FROM eleves;",youtube:"22g_nZIVJ8s"},
+sql2:{titre:"SQL 2 - INSERT UPDATE DELETE",texte:"Ajouter, modifier, supprimer des données.",code:"INSERT INTO eleves VALUES (1, 'Saliou');\nUPDATE eleves SET nom='Ba' WHERE id=1;",youtube:"22g_nZIVJ8s"}
 };
 const pdfFiles={
 html1:"PDF/html%205/Seq1_HTML5.pdf",
@@ -79,7 +98,17 @@ html2:"PDF/html%205/Seq2_HTML5.pdf",
 html3:"PDF/html%205/Seq3_HTML5.pdf",
 css1:"PDF/css%203/Seq1_CSS3.pdf",
 css2:"PDF/css%203/Seq2_CSS3.pdf",
-js1:"PDF/javascript/Chap1_JS.pdf"
+css3:"PDF/css%203/Seq3_CSS3.pdf",
+js1:"PDF/javascript/Chap1_JS.pdf",
+js2:"PDF/javascript/Chap2_JS.pdf",
+python1:"PDF/python/Chap1_Python.pdf",
+python2:"PDF/python/Chap2_Python.pdf",
+c1:"PDF/c/Chap1_C.pdf",
+c2:"PDF/c/Chap2_C.pdf",
+php1:"PDF/php/Chap1_PHP.pdf",
+php2:"PDF/php/Chap2_PHP.pdf",
+sql1:"PDF/sql/Chap1_SQL.pdf",
+sql2:"PDF/sql/Chap2_SQL.pdf"
 };
 function showCourse(key,el){
 currentKey=key;
@@ -92,7 +121,6 @@ document.getElementById('video').src="https://www.youtube.com/embed/"+c.youtube;
 document.getElementById('pdfLink').href=pdfFiles[key];
 closePDF();
 }
-// NOUVEAU : ouvre le PDF DANS la page, pas dans un nouvel onglet PC
 function viewPDF(){
   document.getElementById('pdfFrame').src = pdfFiles[currentKey];
   document.getElementById('pdfTitle').innerText = "PDF - " + cours[currentKey].titre;
