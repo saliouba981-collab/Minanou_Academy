@@ -5,131 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quiz - Minanou Academy</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f5f5f5}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5}
 header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#1a1a2e;color:white;position:sticky;top:0;z-index:1000}
 .logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
 #menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
 .hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
-.bottom-nav{display:none!important}
-.wrap{padding:20px;max-width:700px;margin:auto}
-.top{display:flex;justify-content:space-between;gap:10px;background:white;padding:15px;border-radius:10px;font-weight:bold;flex-wrap:wrap}
-.box{background:white;padding:20px;border-radius:10px;margin-top:15px}
-.box button{display:block;width:100%;padding:12px;margin-top:10px;border:1px solid #ddd;background:#f9f9f9;border-radius:8px;cursor:pointer;text-align:left;font-size:15px}
-.box button.correct{background:#d4edda;border-color:#28a745}
-.box button.wrong{background:#f8d7da;border-color:#dc3545}
-#nextBtn,#startBtn{width:100%;padding:14px;margin-top:15px;background:#e94560;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px}
-@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}}
+.container{max-width:800px;margin:20px auto;padding:0 15px}
+.card{background:white;padding:25px;border-radius:10px;margin-bottom:15px}
+.btn{padding:12px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-start{background:#e94560;color:white;width:100%;font-size:16px}
+.btn-opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#f0f0f0;border:2px solid transparent;border-radius:8px;cursor:pointer}
+.btn-opt:hover{border-color:#e94560}
+.btn-opt.selected{background:#e94560;color:white}
+.btn-next{background:#1a1a2e;color:white;width:100%;margin-top:10px}
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modules button{padding:15px;border:none;border-radius:8px;background:white;cursor:pointer;font-weight:bold;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.modules button.active{background:#1a1a2e;color:white}
+@media(max-width:768px){.hamburger{display:block}#menu{display:none;position:absolute;top:58px;left:0;right:0;background:#1a1a2e;flex-direction:column;padding:15px 20px;gap:15px}#menu.open{display:flex}.modules{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><a href="index.html" class="logo">Minanou Academy</a>
+<header>
+<a href="index.html" class="logo">Minanou Academy</a>
 <nav id="menu"><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="cours.html">Cours</a><a href="dashboard.html">Dashboard</a><a href="quiz.html">Quiz</a><a href="pdf.html">PDF</a><a href="auth.html">Mon Compte</a></nav>
-<button class="hamburger" onclick="toggleMenu()">☰</button></header>
+<button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+</header>
+<div class="container">
+<div class="card">
+<h2 id="quizTitle">📝 Choisis ton Quiz</h2>
+<p id="quizInfo">Chaque chapitre a son propre quiz. 5 questions, 60 secondes par question.</p>
+<div class="modules" id="modulesList">
+<button onclick="selectModule('html1',this)">HTML 1</button>
+<button onclick="selectModule('html2',this)">HTML 2</button>
+<button onclick="selectModule('css1',this)">CSS 1</button>
+<button onclick="selectModule('css2',this)">CSS 2</button>
+<button onclick="selectModule('js1',this)">JS 1</button>
+<button onclick="selectModule('python1',this)">Python 1</button>
+<button onclick="selectModule('c1',this)">C 1</button>
+<button onclick="selectModule('c2',this)">C 2 - Tableaux</button>
+<button onclick="selectModule('php1',this)">PHP 1 - Variables</button>
+<button onclick="selectModule('sql1',this)">SQL 1</button>
+</div>
+<br>
+<button class="btn btn-start" onclick="startQuiz()">▶ Commencer le Quiz</button>
+</div>
 
-<div class="wrap">
-<div class="top"><span id="timer">Temps : 60:00</span><span id="tent">Tentative 1 / 3</span><span id="prog">Question 1 / 50</span></div>
-<div id="quizBox" class="box">
-<h2>Quiz - 50 Questions - 60 Minutes</h2>
-<p>HTML, CSS, JavaScript. Tu as 3 tentatives au total.</p>
-<button id="startBtn" onclick="startQuiz()">▶ Commencer le Quiz</button>
-<p id="msg" style="margin-top:10px;color:red"></p>
-<button onclick="resetAttempts()" style="background:#eee;font-size:13px">Reset tentatives (pour tester)</button>
+<div class="card" id="quizBox" style="display:none">
+<div style="display:flex;justify-content:space-between"><b id="qCount">Question 1 / 5</b><b id="timer" style="color:#e94560">⏱ 60:00</b></div>
+<br>
+<h3 id="question">Question ?</h3>
+<div id="options"></div>
+<button class="btn btn-next" onclick="nextQuestion()">Suivant ➜</button>
+</div>
+
+<div class="card" id="resultBox" style="display:none;text-align:center">
+<h2>🎉 Résultat</h2>
+<h1 id="score" style="font-size:50px;color:#e94560">0 / 5</h1>
+<p id="scoreMsg"></p>
+<br>
+<button class="btn btn-start" onclick="location.reload()">🔄 Refaire ce Quiz</button>
+<br><br>
+<a href="cours.html" style="color:#1a1a2e">← Retour aux Cours</a>
 </div>
 </div>
-
 <script>
-function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
-
-// CORRIGE : &lt; et &gt; au lieu de < et > pour que ca s'affiche
-const base=[
-{q:"Que veut dire HTML ?",o:["Hyper Text Markup Language","High Text Machine Language","Hyperlink Text Mode"],a:0},
-{q:"Quelle balise pour un titre principal ?",o:["&lt;h1&gt;","&lt;title&gt;","&lt;head&gt;"],a:0},
-{q:"Quelle balise pour un paragraphe ?",o:["&lt;p&gt;","&lt;para&gt;","&lt;pg&gt;"],a:0},
-{q:"Quelle balise pour un lien ?",o:["&lt;a&gt;","&lt;link&gt;","&lt;href&gt;"],a:0},
-{q:"Quelle balise pour une image ?",o:["&lt;img&gt;","&lt;pic&gt;","&lt;image&gt;"],a:0},
-{q:"Quelle balise pour une liste ?",o:["&lt;ul&gt;","&lt;list&gt;","&lt;ol&gt;"],a:0},
-{q:"Quelle balise pour un tableau ?",o:["&lt;table&gt;","&lt;tab&gt;","&lt;grid&gt;"],a:0},
-{q:"Quelle balise pour un formulaire ?",o:["&lt;form&gt;","&lt;input&gt;","&lt;field&gt;"],a:0},
-{q:"Quelle balise pour un bouton ?",o:["&lt;button&gt;","&lt;btn&gt;","&lt;click&gt;"],a:0},
-{q:"Quelle balise pour un titre de niveau 2 ?",o:["&lt;h2&gt;","&lt;h1&gt;","&lt;header&gt;"],a:0},
-{q:"Que veut dire CSS ?",o:["Cascading Style Sheets","Computer Style System","Creative Style Sheets"],a:0},
-{q:"Quelle propriete pour la couleur du texte ?",o:["color","text-color","font-color"],a:0},
-{q:"Quelle propriete pour le fond ?",o:["background","bg","back"],a:0},
-{q:"Quelle propriete pour la taille du texte ?",o:["font-size","text-size","size"],a:0},
-{q:"Quelle propriete pour la marge exterieure ?",o:["margin","padding","border"],a:0},
-{q:"Quelle propriete pour la marge interieure ?",o:["padding","margin","spacing"],a:0},
-{q:"Comment on ecrit un commentaire en CSS ?",o:["/* commentaire */","// commentaire","# commentaire"],a:0},
-{q:"Quelle valeur pour centrer avec flex ?",o:["center","middle","align"],a:0},
-{q:"En JS, comment declarer une variable ?",o:["let","varr","define"],a:0},
-{q:"Quelle fonction affiche dans la console ?",o:["console.log","print()","echo()"],a:0}
-];
-
-let questions=[];
-for(let i=0;i<50;i++){
-  let b=base[i%base.length];
-  questions.push({q:(i+1)+". "+b.q,o:b.o,a:b.a});
+const quizzes={
+html1:{titre:"Quiz - HTML 1",questions:[
+{q:"HTML veut dire ?",o:["HyperText Markup Language","HighText Machine Language","Hyperlink Text Language"],a:0},
+{q:"Quelle balise pour un titre principal ?",o:["<p>","<h1>","<div>"],a:1},
+{q:"Quelle balise pour un paragraphe ?",o:["<h1>","<p>","<a>"],a:1},
+{q:"Quelle balise pour un lien ?",o:["<img>","<link>","<a>"],a:2},
+{q:"Quelle balise pour une image ?",o:["<img>","<pic>","<image>"],a:0}]},
+html2:{titre:"Quiz - HTML 2",questions:[
+{q:"Quelle balise pour une liste non ordonnée ?",o:["<ol>","<ul>","<li>"],a:1},
+{q:"Quelle balise pour un élément de liste ?",o:["<li>","<ul>","<ol>"],a:0},
+{q:"Attribut pour le lien d'une image ?",o:["href","src","alt"],a:1},
+{q:"Attribut pour le texte alternatif d'une image ?",o:["alt","src","title"],a:0},
+{q:"Quelle balise pour un tableau ?",o:["<table>","<tab>","<grid>"],a:0}]},
+css1:{titre:"Quiz - CSS 1",questions:[
+{q:"CSS veut dire ?",o:["Cascading Style Sheets","Computer Style System","Creative Style Sheets"],a:0},
+{q:"Comment changer la couleur d'un texte en rouge ?",o:["text: red","color: red","font: red"],a:1},
+{q:"Quelle propriété pour la taille de police ?",o:["font-size","text-size","size"],a:0},
+{q:"Comment sélectionner un id en CSS ?",o:[".nom","#nom","*nom"],a:1},
+{q:"Comment sélectionner une classe ?",o:["#nom",".nom","*nom"],a:1}]},
+css2:{titre:"Quiz - CSS 2",questions:[
+{q:"Quelle propriété pour le fond ?",o:["background","color","border"],a:0},
+{q:"Quelle valeur pour centrer avec Flexbox ?",o:["justify-content: center","align: middle","center: true"],a:0},
+{q:"Quelle propriété pour mettre en gras ?",o:["font-weight: bold","font: bold","text-bold"],a:0},
+{q:"Quelle unité est relative ?",o:["px","%","cm"],a:1},
+{q:"Quelle propriété pour les marges extérieures ?",o:["padding","margin","border"],a:1}]},
+js1:{titre:"Quiz - JS 1",questions:[
+{q:"Comment déclarer une variable en JS ?",o:["var nom","let nom","les deux"],a:2},
+{q:"Comment afficher dans la console ?",o:["print()","console.log()","echo()"],a:1},
+{q:"Quel type pour \"Bonjour\" ?",o:["number","string","boolean"],a:1},
+{q:"Quel symbole pour l'égalité stricte ?",o:["==","===","="],a:1},
+{q:"Comment créer un tableau ?",o:["let t = []","let t = {}","let t = ()"],a:0}]},
+python1:{titre:"Quiz - Python 1",questions:[
+{q:"Comment afficher Bonjour en Python ?",o:["echo('Bonjour')","print('Bonjour')","console.log('Bonjour')"],a:1},
+{q:"Comment déclarer une variable ?",o:["int x = 5","x = 5","var x = 5"],a:1},
+{q:"Quel mot pour une condition ?",o:["if","when","check"],a:0},
+{q:"Comment faire un commentaire ?",o:["// commentaire","# commentaire","/* commentaire */"],a:1},
+{q:"Quel type pour 3.14 ?",o:["int","float","str"],a:1}]},
+c1:{titre:"Quiz - C 1",questions:[
+{q:"Quelle fonction principale en C ?",o:["main()","start()","begin()"],a:0},
+{q:"Quel fichier pour printf ?",o:["stdio.h","stdlib.h","string.h"],a:0},
+{q:"Comment afficher Bonjour en C ?",o:["printf(\"Bonjour\");","print(\"Bonjour\")","echo Bonjour"],a:0},
+{q:"Chaque instruction en C se termine par ?",o:[".",";",":"],a:1},
+{q:"Quel type pour un entier ?",o:["float","char","int"],a:2}]},
+c2:{titre:"Quiz - C 2 Tableaux",questions:[
+{q:"Comment déclarer un tableau de 3 entiers ?",o:["int tab[3];","int tab = 3;","tab[3] int;"],a:0},
+{q:"Quel est le premier indice d'un tableau ?",o:["1","0","-1"],a:1},
+{q:"Comment accéder au 2ème élément ?",o:["tab[1]","tab[2]","tab[0]"],a:0},
+{q:"Quelle boucle pour parcourir un tableau ?",o:["for","if","switch"],a:0},
+{q:"Combien d'éléments dans int tab[5] ?",o:["4","5","6"],a:1}]},
+php1:{titre:"Quiz - PHP 1 Variables",questions:[
+{q:"Comment commence une variable en PHP ?",o:["$","#","@"],a:0},
+{q:"Comment déclarer $nom = Saliou ?",o:["$nom = 'Saliou';","nom = 'Saliou';","var nom = 'Saliou';"],a:0},
+{q:"Comment afficher en PHP ?",o:["print","echo","les deux"],a:2},
+{q:"Comment commence un fichier PHP ?",o:["<php","<?php","<script php>"],a:1},
+{q:"Quel symbole pour concaténer ?",o:["+",".","&"],a:1}]},
+sql1:{titre:"Quiz - SQL 1",questions:[
+{q:"SQL veut dire ?",o:["Structured Query Language","Simple Query Language","System Query Language"],a:0},
+{q:"Quelle requête pour afficher tout ?",o:["SELECT * FROM eleves","GET * FROM eleves","SHOW * FROM eleves"],a:0},
+{q:"Quelle requête pour créer une table ?",o:["CREATE TABLE","MAKE TABLE","NEW TABLE"],a:0},
+{q:"Quelle requête pour ajouter ?",o:["INSERT INTO","ADD INTO","PUT INTO"],a:0},
+{q:"Quelle requête pour filtrer ?",o:["WHERE","FILTER","IF"],a:0}]}
+};
+let currentModule='html1', currentQ=0, score=0, selected=-1, timerInt=null, timeLeft=60;
+function selectModule(mod,el){
+  currentModule=mod;
+  document.querySelectorAll('.modules button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('quizTitle').innerText="📝 "+quizzes[mod].titre;
+  document.getElementById('quizInfo').innerText="5 questions sur "+quizzes[mod].titre+". Bonne chance !";
 }
-
-let idx=0,score=0,timeLeft=3600,timerInt=null,answered=false;
-let attempts=parseInt(localStorage.getItem('quiz_attempts')||'0');
-document.getElementById('tent').innerText="Tentative "+(attempts+1)+" / 3";
-if(attempts>=3){
-  document.getElementById('msg').innerText="❌ Tu as deja utilise tes 3 tentatives.";
-  document.getElementById('startBtn').style.display='none';
-}
-
-function resetAttempts(){
-  localStorage.removeItem('quiz_attempts');
-  location.reload();
-}
-
 function startQuiz(){
-  if(attempts>=3) return;
-  attempts++;
-  localStorage.setItem('quiz_attempts',attempts);
-  document.getElementById('tent').innerText="Tentative "+attempts+" / 3";
-  idx=0;score=0;timeLeft=3600;
-  showQ();
-  clearInterval(timerInt);
+  currentQ=0;score=0;
+  document.getElementById('quizBox').style.display='block';
+  document.getElementById('resultBox').style.display='none';
+  showQuestion();
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timerInt);timeLeft=60;
   timerInt=setInterval(()=>{
     timeLeft--;
-    let m=Math.floor(timeLeft/60),s=timeLeft%60;
-    document.getElementById('timer').innerText="Temps : "+m+":"+(s<10?'0':'')+s;
-    if(timeLeft<=0) finishQuiz();
+    document.getElementById('timer').innerText="⏱ 00:"+String(timeLeft).padStart(2,'0');
+    if(timeLeft<=0){nextQuestion();}
   },1000);
 }
-
-function showQ(){
-  answered=false;
-  let qq=questions[idx];
-  document.getElementById('prog').innerText="Question "+(idx+1)+" / 50";
-  let html="<p><b>"+qq.q+"</b></p>";
-  qq.o.forEach((opt,i)=>{
-    html+="<button onclick='check("+i+",this)'>"+opt+"</button>";
-  });
-  html+="<button id='nextBtn' onclick='nextQ()' style='display:none'>Suivant →</button>";
-  document.getElementById('quizBox').innerHTML=html;
+function showQuestion(){
+  const qs=quizzes[currentModule].questions;
+  const q=qs[currentQ];
+  selected=-1;
+  document.getElementById('qCount').innerText=`Question ${currentQ+1} / ${qs.length}`;
+  document.getElementById('question').innerText=q.q;
+  document.getElementById('options').innerHTML=q.o.map((opt,i)=>`<button class="btn-opt" onclick="choose(${i},this)">${opt}</button>`).join('');
+  timeLeft=60;
 }
-
-function check(i,btn){
-  if(answered) return;
-  answered=true;
-  let qq=questions[idx];
-  let btns=document.querySelectorAll('#quizBox button');
-  if(i===qq.a){btn.classList.add('correct');score++;}
-  else{btn.classList.add('wrong');btns[qq.a].classList.add('correct');}
-  document.getElementById('nextBtn').style.display='block';
+function choose(i,el){
+  selected=i;
+  document.querySelectorAll('.btn-opt').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
 }
-
-function nextQ(){
-  idx++;
-  if(idx>=50) finishQuiz();
-  else showQ();
+function nextQuestion(){
+  const qs=quizzes[currentModule].questions;
+  if(selected===qs[currentQ].a) score++;
+  currentQ++;
+  if(currentQ>=qs.length){
+    clearInterval(timerInt);
+    document.getElementById('quizBox').style.display='none';
+    document.getElementById('resultBox').style.display='block';
+    document.getElementById('score').innerText=score+" / "+qs.length;
+    document.getElementById('scoreMsg').innerText=score>=3?"Bravo, tu as réussi ce chapitre ! 🎉":"Continue, revois le cours et réessaie 💪";
+  } else showQuestion();
 }
-
-function finishQuiz(){
-  clearInterval(timerInt);
-  document.getElementById('quizBox').innerHTML="<h2>🎉 Termine !</h2><p>Score : "+score+" / 50</p><p>Tentatives utilisees : "+attempts+" / 3</p><p>"+(score>=25?"✅ Reussi !":"❌ Revise et reessaie")+"</p><button id='startBtn' onclick='location.reload()'>Recommencer</button>";
+// Si on vient depuis un cours : ?module=python1
+const params=new URLSearchParams(location.search);
+const mod=params.get('module');
+if(mod && quizzes[mod]){
+  currentModule=mod;
+  document.getElementById('quizTitle').innerText="📝 "+quizzes[mod].titre;
 }
 </script>
 </body>

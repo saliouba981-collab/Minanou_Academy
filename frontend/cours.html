@@ -63,7 +63,7 @@ pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top
 <div class="btns">
 <button class="btn btn-view" onclick="viewPDF()">👁️ Voir le PDF ici</button>
 <a id="pdfLink" href="PDF/html%205/Seq1_HTML5.pdf" download class="btn btn-pdf">⬇️ Télécharger PDF</a>
-<a href="quiz.html" class="btn btn-quiz">📝 Faire le Quiz</a>
+<a id="quizLink" href="quiz.html?module=html1" class="btn btn-quiz">📝 Faire le Quiz de ce chapitre</a>
 </div>
 <div id="pdfViewer">
 <div class="topbar"><span id="pdfTitle">PDF - HTML 1</span><button onclick="closePDF()">✕ Fermer</button></div>
@@ -118,6 +118,7 @@ document.getElementById('texte').innerText=c.texte;
 document.getElementById('code').innerText=c.code;
 document.getElementById('video').src="https://www.youtube.com/embed/"+c.youtube;
 document.getElementById('pdfLink').href=pdfFiles[key];
+document.getElementById('quizLink').href="quiz.html?module="+key;
 closePDF();
 }
 function viewPDF(){
