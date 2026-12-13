@@ -3,129 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Minanou Academy - Cours</title>
+<title>Cours - Minanou Academy</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:#fff;padding:20px}
-h1{text-align:center;color:#38bdf8;margin-bottom:20px}
-h2{color:#38bdf8;margin:20px 0 10px}
-a{color:#fff;text-decoration:none}
-.cours{background:#1e293b;border-radius:12px;padding:18px;margin-bottom:18px}
-.mod{display:block;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px;margin-bottom:10px}
-.mod:hover{border-color:#38bdf8}
-.mod img{width:100%;border-radius:8px;margin-bottom:8px;display:block}
-.btn{display:inline-block;background:#38bdf8;color:#000;padding:12px 20px;border-radius:20px;font-weight:bold;margin:10px 0}
-.thumb{width:100%;border-radius:12px;display:block}
-.note{margin-top:10px;color:#94a3b8;font-size:14px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#0f172a;color:white;display:flex;min-height:100vh}
+  .sidebar{width:260px;background:#1e293b;padding:20px;position:fixed;height:100vh;overflow-y:auto}
+  .sidebar h2{font-size:20px;margin-bottom:20px}
+  .sidebar a{color:#cbd5e1;text-decoration:none;display:block;padding:10px;border-radius:8px;margin-bottom:5px}
+  .sidebar a:hover,.sidebar a.active{background:#7c3aed;color:white}
+  .main{margin-left:260px;flex:1;padding:30px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+  .top a{color:#a78bfa;text-decoration:none}
+  .course-head{background:linear-gradient(135deg,#7c3aed,#4f46e5);padding:25px;border-radius:16px;margin-bottom:25px}
+  .course-head h1{font-size:28px;margin-bottom:8px}
+  .course-head p{opacity:.9}
+  .layout{display:flex;gap:20px;align-items:flex-start}
+  .chapters{width:320px;background:#1e293b;border-radius:16px;padding:20px;flex-shrink:0}
+  .chapters h3{margin-bottom:15px}
+  .chapter-item{padding:12px;border-radius:10px;cursor:pointer;margin-bottom:8px;background:#0f172a;border:1px solid #334155}
+  .chapter-item.active{background:#7c3aed;border-color:#7c3aed}
+  .chapter-item small{opacity:.7}
+  .content{flex:1;background:#1e293b;border-radius:16px;padding:30px;min-height:400px}
+  .content h2{margin-bottom:15px;font-size:24px}
+  .content p{line-height:1.7;color:#e2e8f0;white-space:pre-line;font-size:16px}
+  .btn{margin-top:25px;background:#7c3aed;color:white;border:none;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:15px}
+  .btn:disabled{opacity:.4}
+  @media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.layout{flex-direction:column}.chapters{width:100%}}
 </style>
 </head>
 <body>
-<h1>📚 Minanou Academy - Cours Vidéos</h1>
-<div id="contenu"></div>
+<div class="sidebar">
+  <h2>🎓 Minanou Academy</h2>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="catalogue.html">📚 Catalogue</a>
+  <a href="cours.html" class="active">📖 Cours</a>
+  <a href="index.html">🚪 Accueil</a>
+</div>
+<div class="main">
+  <div class="top">
+    <a href="dashboard.html">← Retour au Dashboard</a>
+    <span id="progressText">Progression : 0%</span>
+  </div>
+  <div class="course-head">
+    <h1 id="courseTitle">Chargement...</h1>
+    <p id="courseDesc"></p>
+    <p id="courseMeta" style="margin-top:10px;opacity:.8"></p>
+  </div>
+  <div class="layout">
+    <div class="chapters">
+      <h3>📑 Chapitres</h3>
+      <div id="chaptersList">Chargement...</div>
+    </div>
+    <div class="content">
+      <h2 id="chapterTitle">Sélectionne un chapitre</h2>
+      <p id="chapterContent">Clique sur un chapitre à gauche pour commencer.</p>
+      <button class="btn" id="nextBtn" onclick="nextChapter()">Chapitre suivant →</button>
+    </div>
+  </div>
+</div>
 <script>
-const COURS = {
+const API = "https://minanou-academy-backend.onrender.com";
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get('id') || 1;
+let chapters = [];
+let currentIndex = 0;
 
-php:{titre:"PHP - Sites dynamiques",modules:[
-{titre:"PHP 1 - Introduction PHP",video:"https://www.youtube.com/embed/cWoq5znh0vw"},
-{titre:"PHP 2 - Variables",video:"https://www.youtube.com/embed/OVTnj3hcHuc"},
-{titre:"PHP 3 - Conditions",video:"https://www.youtube.com/embed/kj2NJpO9Z7I"},
-{titre:"PHP 4 - Boucles",video:"https://www.youtube.com/embed/rvRAkeeofEI"},
-{titre:"PHP 5 - Fonctions",video:"https://www.youtube.com/embed/UnqJwiIPbag"},
-{titre:"PHP 6 - Tableaux",video:"https://www.youtube.com/embed/l30p6dYg0yQ"},
-{titre:"PHP 7 - Formulaires",video:"https://www.youtube.com/embed/zFqdht5bFJY"},
-{titre:"PHP 8 - MySQL",video:"https://www.youtube.com/embed/4C4lwPM1ESk"}
-]},
+async function loadCourse() {
+  try {
+    const resCourse = await fetch(`${API}/api/courses/${courseId}`);
+    const course = await resCourse.json();
+    document.getElementById('courseTitle').textContent = (course.icon || '📚') + ' ' + course.title;
+    document.getElementById('courseDesc').textContent = course.description || '';
+    document.getElementById('courseMeta').textContent = (course.level || '') + ' • ' + (course.duration || '') + ' • ' + (course.category || '');
 
-html5:{titre:"HTML 5",modules:[
-{titre:"1 - Introduction HTML",video:"https://www.youtube.com/embed/qz0aGYrrlhU"},
-{titre:"2 - Balises + Structure HTML",video:"https://www.youtube.com/embed/pQN-pnXPaVg"},
-{titre:"3 - Formulaires + Tableaux HTML",video:"https://www.youtube.com/embed/UB1O30fR-EE"},
-{titre:"4 - HTML 5 - Semantique",video:"https://www.youtube.com/embed/G3e-cpL7ofc"},
-{titre:"5 - Projet Page HTML",video:"https://www.youtube.com/embed/kUMe1FH4CHg"}
-]},
+    const res = await fetch(`${API}/api/courses/${courseId}/chapters`);
+    chapters = await res.json();
 
-css3:{titre:"CSS 3",modules:[
-{titre:"1 - Introduction CSS",video:"https://www.youtube.com/embed/yfoY53QXEnI"},
-{titre:"2 - Selecteurs + Box Model CSS",video:"https://www.youtube.com/embed/1Rs2ND1ryYc"},
-{titre:"3 - Flexbox + Grid CSS",video:"https://www.youtube.com/embed/0afZj1G0B8k"},
-{titre:"4 - Responsive CSS",video:"https://www.youtube.com/embed/D-h8L5hgW2Y"}
-]},
-
-algorithme:{titre:"Algorithme",modules:[
-{titre:"Algorithme 1",video:"https://www.youtube.com/embed/kk6YbA5I-Iw"},
-{titre:"Algorithme 2",video:"https://www.youtube.com/embed/ahyfYdRvc3M"},
-{titre:"Algorithme 3",video:"https://www.youtube.com/embed/ae-2hgbiY6s"},
-{titre:"Algorithme 4",video:"https://www.youtube.com/embed/Y-hj8VWs5X8"}
-]},
-
-python:{titre:"Python",modules:[
-{titre:"1 - Introduction Python",video:"https://www.youtube.com/embed/5EnpNI2iCZA"},
-{titre:"2 - Variables Python",video:"https://www.youtube.com/embed/_uQrJ0TkZlc"},
-{titre:"3 - Conditions Python",video:"https://www.youtube.com/embed/rfscVS0vtbw"},
-{titre:"4 - Boucles Python",video:"https://www.youtube.com/embed/H1elmMBxnZg"}
-]},
-
-javascript:{titre:"JavaScript",modules:[
-{titre:"1 - Introduction JavaScript",video:"https://www.youtube.com/embed/W6NZfCO5SIk"},
-{titre:"2 - Conditions + Boucles JavaScript",video:"https://www.youtube.com/embed/hdI2bqO2yGc"},
-{titre:"3 - Fonctions + Tableaux JavaScript",video:"https://www.youtube.com/embed/PkZNo7MFNFg"},
-{titre:"4 - Objets + DOM JavaScript",video:"https://www.youtube.com/embed/2Vv-BfVoqgM"},
-{titre:"5 - Projet To-Do App JavaScript",video:"https://www.youtube.com/embed/W6NZfCO5SIk"}
-]},
-
-langageC:{titre:"Langage C",modules:[
-{titre:"1 - Introduction Langage C",video:"https://www.youtube.com/embed/DlKQ8RawKKs"},
-{titre:"2 - Chapitre 3 Langage C",video:"https://www.youtube.com/embed/ssJY5MDLjlo"},
-{titre:"3 - Les Tableaux en C",video:"https://www.youtube.com/embed/8l0f8vD2vHE"}
-]},
-
-sql:{titre:"SQL",modules:[
-{titre:"1 - Introduction SQL",video:"https://www.youtube.com/embed/7S_tz1z_5bA"},
-{titre:"2 - Algebre Relationnelle",video:"https://www.youtube.com/embed/HXV3zeQKqGY"},
-{titre:"3 - SELECT, INSERT, UPDATE, DELETE",video:"https://www.youtube.com/embed/7S_tz1z_5bA"}
-]},
-
-frameworksClient:{titre:"Frameworks JS Cote Client",modules:[
-{titre:"1 - React vs Vue vs Angular",video:"https://www.youtube.com/embed/bMknfKXIFA8"},
-{titre:"2 - React - Composants",video:"https://www.youtube.com/embed/w7ejDZ8SWv8"},
-{titre:"3 - Vue.js - Composants",video:"https://www.youtube.com/embed/FXpIoQ_rkOs"}
-]},
-
-frameworksServeur:{titre:"Frameworks JS Cote Serveur - Node.js",modules:[
-{titre:"1 - Node.js Introduction",video:"https://www.youtube.com/embed/Oe421EPjeBE"},
-{titre:"2 - Express - Premier serveur Node.js",video:"https://www.youtube.com/embed/fBNz5xF-Kx4"},
-{titre:"3 - Routes + CRUD API REST Node.js",video:"https://www.youtube.com/embed/TlB_eWDSMt4"},
-{titre:"4 - Connexion MongoDB Node.js",video:"https://www.youtube.com/embed/8u1o-2Tc2vY"}
-]}
-
-};
-
-const p=new URLSearchParams(location.search);
-const type=p.get("type");
-const id=parseInt(p.get("id"));
-const el=document.getElementById("contenu");
-function thumb(video){ return "https://img.youtube.com/vi/"+video.split('/embed/')[1]+"/hqdefault.jpg"; }
-if(type && COURS[type]){
-  const c=COURS[type];
-  const m=c.modules[id]||c.modules[0];
-  const ytLink=m.video.replace('/embed/','/watch?v=');
-  let h=`<a class="btn" href="cours.html">← Retour</a><h2>${c.titre} - ${m.titre}</h2>`;
-  h+=`<a href="${ytLink}" target="_blank"><img class="thumb" src="${thumb(m.video)}"></a>`;
-  h+=`<br><a class="btn" href="${ytLink}" target="_blank">▶ Regarder sur YouTube</a>`;
-  h+=`<p class="note">Clique sur l'image ou sur le bouton, ça ouvre YouTube.</p>`;
-  h+=`<h2>Modules (${c.modules.length})</h2>`;
-  c.modules.forEach((x,i)=>{ h+=`<a class="mod" href="cours.html?type=${type}&id=${i}"><img src="${thumb(x.video)}">${x.titre}</a>`; });
-  el.innerHTML=h;
-}else{
-  let h="";
-  for(let k in COURS){
-    const c=COURS[k];
-    h+=`<div class="cours"><h2>${c.titre} (${c.modules.length})</h2>`;
-    c.modules.forEach((x,i)=>{ h+=`<a class="mod" href="cours.html?type=${k}&id=${i}"><img src="${thumb(x.video)}">${x.titre}</a>`; });
-    h+=`</div>`;
+    if (!chapters.length) {
+      document.getElementById('chaptersList').innerHTML = "Aucun chapitre pour ce cours.";
+      return;
+    }
+    renderChapters();
+    showChapter(0);
+  } catch (e) {
+    document.getElementById('chaptersList').innerHTML = "Erreur : Backend non démarré. Réessaie dans 30s.";
+    console.error(e);
   }
-  el.innerHTML=h;
 }
+
+function renderChapters() {
+  document.getElementById('chaptersList').innerHTML = chapters.map((c, i) => `
+    <div class="chapter-item ${i===currentIndex?'active':''}" onclick="showChapter(${i})">
+      <b>${c.title}</b><br><small>Chapitre ${i+1} • Clique pour ouvrir</small>
+    </div>
+  `).join('');
+  const pct = Math.round(((currentIndex+1)/chapters.length)*100);
+  document.getElementById('progressText').textContent = 'Progression : ' + pct + '%';
+}
+
+function showChapter(i) {
+  currentIndex = i;
+  const c = chapters[i];
+  document.getElementById('chapterTitle').textContent = c.title;
+  document.getElementById('chapterContent').textContent = c.content;
+  document.getElementById('nextBtn').disabled = (i === chapters.length - 1);
+  document.getElementById('nextBtn').textContent = (i === chapters.length - 1) ? '✅ Cours terminé !' : 'Chapitre suivant →';
+  renderChapters();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function nextChapter() {
+  if (currentIndex < chapters.length - 1) showChapter(currentIndex + 1);
+}
+
+loadCourse();
 </script>
 </body>
 </html>
