@@ -11,7 +11,6 @@ header{display:flex;justify-content:space-between;align-items:center;padding:15p
 .logo{font-size:20px;font-weight:bold;color:white;text-decoration:none}
 #menu{display:flex;gap:20px}#menu a{color:white;text-decoration:none}
 .hamburger{display:none;font-size:26px;background:none;border:none;color:white;cursor:pointer}
-.bottom-nav{display:none!important}
 .container{display:flex;gap:20px;padding:20px}
 .sidebar{width:300px;background:white;padding:15px;border-radius:10px;height:fit-content}
 .sidebar h3{margin-bottom:10px}
@@ -50,11 +49,11 @@ pre{background:#f0f0f0;padding:15px;border-radius:8px;overflow-x:auto;margin-top
 <a onclick="showCourse('python1',this)">Python 1 - Introduction</a>
 <a onclick="showCourse('python2',this)">Python 2 - Variables et Conditions</a>
 <a onclick="showCourse('c1',this)">C 1 - Introduction</a>
-<a onclick="showCourse('c2',this)">C 2 - Variables et printf</a>
-<a onclick="showCourse('php1',this)">PHP 1 - Introduction</a>
-<a onclick="showCourse('php2',this)">PHP 2 - MySQL et PDO</a>
-<a onclick="showCourse('sql1',this)">SQL 1 - Bases CREATE SELECT</a>
-<a onclick="showCourse('sql2',this)">SQL 2 - INSERT UPDATE DELETE</a>
+<a onclick="showCourse('c2',this)">C 2 - Les Tableaux</a>
+<a onclick="showCourse('php1',this)">PHP 1 - Variables</a>
+<a onclick="showCourse('php2',this)">PHP 2 - MySQL avec PHP</a>
+<a onclick="showCourse('sql1',this)">SQL 1 - SGBD</a>
+<a onclick="showCourse('sql2',this)">SQL 2 - DML</a>
 </div>
 <div class="content">
 <h1 id="titre">HTML 1 - Introduction</h1>
@@ -85,30 +84,30 @@ js1:{titre:"JS 1 - Variables",texte:"JavaScript rend la page interactive. Variab
 js2:{titre:"JS 2 - Conditions et Boucles",texte:"if / else, for, while. Logique de programmation.",code:"if (age >= 18) {\n  console.log('Majeur');\n}",youtube:"6u7iNFquuh0"},
 python1:{titre:"Python 1 - Introduction",texte:"Python est simple et puissant. Parfait pour débuter.",code:"print('Bonjour')\nprint('Minanou Academy')",youtube:"IbUYuqpisVk"},
 python2:{titre:"Python 2 - Variables et Conditions",texte:"Variables, types, if / elif / else en Python.",code:"age = 20\nif age >= 18:\n    print('Majeur')",youtube:"IbUYuqpisVk"},
-c1:{titre:"C 1 - Introduction",texte:"Le langage C, la base de la programmation. De A à Z.",code:"#include <stdio.h>\nint main() {\n  printf(\"Bonjour\");\n  return 0;\n}",youtube:"Y80juYcu3ZI"},
-c2:{titre:"C 2 - Variables et printf",texte:"Déclaration, printf, scanf, opérateurs en C.",code:"int age = 20;\nprintf(\"%d\", age);",youtube:"Y80juYcu3ZI"},
-php1:{titre:"PHP 1 - Introduction",texte:"PHP sert à créer des sites dynamiques.",code:"<?php echo 'Bonjour'; ?>",youtube:"22g_nZIVJ8s"},
-php2:{titre:"PHP 2 - MySQL et PDO",texte:"Connecter PHP à MySQL avec PDO, requêtes préparées.",code:"$pdo = new PDO('mysql:host=localhost;dbname=test','root','');",youtube:"22g_nZIVJ8s"},
-sql1:{titre:"SQL 1 - Bases CREATE SELECT",texte:"Créer une base, une table, et faire SELECT.",code:"CREATE TABLE eleves (id INT, nom VARCHAR(50));\nSELECT * FROM eleves;",youtube:"22g_nZIVJ8s"},
-sql2:{titre:"SQL 2 - INSERT UPDATE DELETE",texte:"Ajouter, modifier, supprimer des données.",code:"INSERT INTO eleves VALUES (1, 'Saliou');\nUPDATE eleves SET nom='Ba' WHERE id=1;",youtube:"22g_nZIVJ8s"}
+c1:{titre:"C 1 - Introduction",texte:"Le langage C, la base de la programmation. Cours en français de A à Z.",code:"#include <stdio.h>\nint main() {\n  printf(\"Bonjour\");\n  return 0;\n}",youtube:"DlKQ8RawKKs"},
+c2:{titre:"C 2 - Les Tableaux",texte:"Les tableaux en langage C : déclaration, remplissage, affichage.",code:"int tab[3] = {1, 2, 3};\nprintf(\"%d\", tab[0]);",youtube:"IBr78sxWN2M"},
+php1:{titre:"PHP 1 - Variables",texte:"Les variables en PHP : $nom, $age. C'est la base de PHP.",code:"$nom = 'Saliou';\necho $nom;",youtube:"NEZKOYc4bB4"},
+php2:{titre:"PHP 2 - MySQL avec PHP",texte:"Connecter PHP à MySQL : mysqli_connect, mysqli_close.",code:"$conn = mysqli_connect('localhost','root','','test');",youtube:"22g_nZIVJ8s"},
+sql1:{titre:"SQL 1 - SGBD",texte:"Découverte des bases de données et SGBD.",code:"CREATE TABLE eleves (id INT, nom VARCHAR(50));\nSELECT * FROM eleves;",youtube:"22g_nZIVJ8s"},
+sql2:{titre:"SQL 2 - DML",texte:"INSERT, UPDATE, DELETE : manipuler les données.",code:"INSERT INTO eleves VALUES (1, 'Saliou');\nUPDATE eleves SET nom='Ba' WHERE id=1;",youtube:"22g_nZIVJ8s"}
 };
 const pdfFiles={
 html1:"PDF/html%205/Seq1_HTML5.pdf",
 html2:"PDF/html%205/Seq2_HTML5.pdf",
 html3:"PDF/html%205/Seq3_HTML5.pdf",
-css1:"PDF/css%203/Seq1_CSS3.pdf",
-css2:"PDF/css%203/Seq2_CSS3.pdf",
-css3:"PDF/css%203/Seq3_CSS3.pdf",
-js1:"PDF/javascript/Chap1_JS.pdf",
-js2:"PDF/javascript/Chap2_JS.pdf",
-python1:"PDF/python/Chap1_Python.pdf",
-python2:"PDF/python/Chap2_Python.pdf",
-c1:"PDF/c/Chap1_C.pdf",
-c2:"PDF/c/Chap2_C.pdf",
-php1:"PDF/php/Chap1_PHP.pdf",
-php2:"PDF/php/Chap2_PHP.pdf",
-sql1:"PDF/sql/Chap1_SQL.pdf",
-sql2:"PDF/sql/Chap2_SQL.pdf"
+css1:"PDF/html%205/Seq1_HTML5.pdf",
+css2:"PDF/html%205/Seq2_HTML5.pdf",
+css3:"PDF/html%205/Seq3_HTML5.pdf",
+js1:"PDF/html%205/Seq1_HTML5.pdf",
+js2:"PDF/html%205/Seq2_HTML5.pdf",
+python1:"PDF/python/apprendre_python3_5.pdf",
+python2:"PDF/python/apprendre_python3_5.pdf",
+c1:"PDF/langageC/LANGAGE%20C.pdf",
+c2:"PDF/langageC/Les%20Tableaux.pdf",
+php1:"PDF/php/SEQ%2001%20-%20LANGAGE%20PHP%20DE%20BASE.pdf",
+php2:"PDF/php/SEQ%2002%20-%20LANGAGE%20PHP%20DE%20BASE.pdf",
+sql1:"PDF/sql/sequence2-SGBD.pdf",
+sql2:"PDF/sql/sequence33-DML.pdf"
 };
 function showCourse(key,el){
 currentKey=key;
